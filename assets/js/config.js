@@ -46,6 +46,6 @@ window.KOBIK_CONFIG = {
   /* Team members shown on the About page, e.g. ['Айгерим С.', 'Данияр К.']. */
   team: [],
 
-  /* Map on the About page (Google Maps → Share → Embed a map → address from src="…"). */
-  mapUrl: 'https://www.google.com/maps?q=%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%D0%90%D0%BB%D1%8C-%D0%A4%D0%B0%D1%80%D0%B0%D0%B1%D0%B8,+%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B&z=13&output=embed'
+  /* About page: the "Google Карты" button under the route map opens this link. */
+  mapUrl: 'https://www.google.com/maps/search/?api=1&query=%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82+%D0%90%D0%BB%D1%8C-%D0%A4%D0%B0%D1%80%D0%B0%D0%B1%D0%B8%2C+%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B'
 };

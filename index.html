@@ -187,8 +187,12 @@
             <p class="bubble bubble--bot">Стандарт с горячим воском&nbsp;— <b data-price="standard">4 000&nbsp;₸</b>, 12&nbsp;минут. Цена одна для любого кузова.</p>
             <p class="bubble bubble--me">Жуу қанша уақыт алады?</p>
             <p class="bubble bubble--bot">Экспресс жуу 7&nbsp;минут, Стандарт 12&nbsp;минут алады.</p>
+            <form class="chat__form" action="assistant.html" method="get">
+              <label class="sr-only" for="hq">Вопрос Тазе</label>
+              <input id="hq" name="q" type="text" autocomplete="off" maxlength="300" placeholder="Спросите о цене или записи" enterkeyhint="send" required>
+              <button class="chat__send" type="submit" aria-label="Спросить Тазу"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </form>
             <p class="example">Отвечает на русском и казахском. Если не знает&nbsp;— так и скажет.</p>
-            <a class="btn btn--gold" href="assistant.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Спросить ИИ</a>
           </article>
           <article class="ai__scan">
             <div class="scanbox" aria-hidden="true">
@@ -201,7 +205,7 @@
             </div>
             <div class="ai__scan-copy">
               <h3>ИИ-сканер кузова</h3>
-              <p class="muted">Загрузите фото, и модель Teachable Machine определит: седан, кроссовер или минивэн. К каждому результату&nbsp;— совет, какую мойку выбрать.</p>
+              <p class="muted">Загрузите фото, и ИИ определит: седан, кроссовер или минивэн. К каждому результату&nbsp;— совет, какую мойку выбрать.</p>
               <p><a class="btn btn--ink" href="scanner.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Открыть сканер</a></p>
             </div>
           </article>

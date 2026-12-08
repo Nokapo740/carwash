@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ИИ-сканер кузова — Köbik</title>
-  <meta name="claude:search" content="ИИ-сканер Köbik на Teachable Machine определяет по фото тип кузова — седан, кроссовер или минивэн — и даёт совет по мойке для каждого результата.">
-  <meta name="description" content="Загрузите фото машины, и модель Teachable Machine определит тип кузова: седан, кроссовер или минивэн.">
+  <meta name="claude:search" content="ИИ-сканер кузова Köbik: загрузите фото машины, и ИИ определит тип — седан, кроссовер или минивэн — с полосками уверенности и советом по мойке. Можно проверить сканер на рисунке машины или выбрать кузов вручную. Ниже — советы для каждого кузова и схема обучения модели в Teachable Machine.">
+  <meta name="description" content="Загрузите фото машины сбоку, и ИИ определит тип кузова — седан, кроссовер или минивэн — и подскажет, какая мойка нужна.">
   <meta name="theme-color" content="#f2f8fa">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -45,7 +45,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1><span class="nw">ИИ-сканер</span> кузова</h1>
-        <p class="lead">Загрузите фото машины сбоку или включите камеру&nbsp;— модель Teachable Machine определит тип кузова: седан, кроссовер или минивэн. Фото обрабатывается в вашем браузере и никуда не отправляется.</p>
+        <p class="lead" data-lead>Загрузите фото машины сбоку&nbsp;— ИИ определит тип кузова: седан, кроссовер или минивэн, и подскажет, какая мойка ей нужна.</p>
       </div>
     </section>
 
@@ -53,24 +53,34 @@
       <div class="wrap scanner" data-scanner>
         <div>
           <div class="scanner__view" data-view>
-            <div class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg><p>Машина сбоку, целиком в кадре, при дневном свете</p></div>
+            <div class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg><p>Машина сбоку, целиком в кадре, при дневном свете. Фото можно перетащить сюда.</p></div>
             <span class="scanner__line" aria-hidden="true"></span>
           </div>
-          <div class="scanner__tools">
+          <div class="scanner__tools" data-tools>
             <label class="btn btn--gold file-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M4.5 15v4.5h15V15"/></svg>Загрузить фото<input type="file" accept="image/*" data-file class="sr-only"></label>
-            <button class="btn btn--line" type="button" data-cam><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Включить камеру</button>
+            <button class="btn btn--line" type="button" data-cam hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Включить камеру</button>
+          </div>
+          <div class="samples" data-samples hidden>
+            <span>Нет фото под рукой? Проверьте на рисунке:</span>
+            <button type="button" class="chip chip--light" data-sample="sedan">Седан</button>
+            <button type="button" class="chip chip--light" data-sample="suv">Кроссовер</button>
+            <button type="button" class="chip chip--light" data-sample="minivan">Минивэн</button>
           </div>
         </div>
         <div class="scanner__out">
           <h2>Результат</h2>
+          <p class="engine" data-engine></p>
           <p class="status" data-status role="status" aria-live="polite">Загрузите фото&nbsp;— здесь появится тип кузова и совет по мойке.</p>
           <div class="bars" data-bars hidden></div>
-          <div class="scanner__advice" data-advice hidden></div>
-          <div class="slot" data-model-slot hidden>
-            <h3>Модель ещё не подключена</h3>
-            <p>Владелец сайта: обучите модель в Teachable Machine на трёх классах&nbsp;— седан, кроссовер, минивэн,&nbsp;— загрузите её (Export Model → Upload) и вставьте ссылку в <code>assets/js/config.js</code>, поле <code>scannerModelUrl</code>.</p>
-            <p>Пока можно посмотреть советы для каждого типа кузова ниже.</p>
+          <div class="manual" data-manual hidden>
+            <p class="muted">Распознавание по фото здесь пока не подключено. Выберите тип кузова сами&nbsp;— покажем, какая мойка ему подходит.</p>
+            <div class="manual__row">
+              <button type="button" class="manual__btn" data-pick-kind="sedan"><span data-car="sedan" data-paint="blue"></span>Седан</button>
+              <button type="button" class="manual__btn" data-pick-kind="suv"><span data-car="suv" data-paint="red"></span>Кроссовер</button>
+              <button type="button" class="manual__btn" data-pick-kind="minivan"><span data-car="minivan" data-paint="pearl"></span>Минивэн</button>
+            </div>
           </div>
+          <div class="scanner__advice" data-advice hidden></div>
         </div>
       </div>
     </section>
@@ -117,21 +127,24 @@
       <div class="wrap split">
         <div class="head">
           <h2 id="model-h">Как обучена модель</h2>
-          <p class="lead">Модель собрана в Google Teachable Machine: три класса фотографий машин сбоку&nbsp;— седаны, кроссоверы и минивэны.</p>
+          <p class="lead">Модель для сканера обучают в Google Teachable Machine: на каждый класс&nbsp;— папка фотографий машин сбоку. Модель сама находит, чем седан отличается от кроссовера и минивэна.</p>
           <ul class="list-check" data-model-facts>
             <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Классы: седан, кроссовер, минивэн.</span></li>
-            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Работает прямо в браузере, без сервера.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Модель Teachable Machine работает прямо в браузере: фото никуда не отправляется.</span></li>
             <li data-accuracy hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Точность на проверочных фото: <b data-accuracy-value></b>.</span></li>
           </ul>
           <p data-model-link hidden><a class="btn btn--line" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4"/></svg>Открыть модель в Teachable Machine</a></p>
         </div>
         <figure class="shot-wrap">
           <div class="shot" data-shot hidden></div>
-          <div class="slot" data-shot-slot>
-            <h3>Здесь будет скриншот обучения</h3>
-            <p>Сохраните скриншот страницы Teachable Machine с классами и превью, положите файл в папку <code>assets/img/</code> и укажите путь в <code>config.js</code>, поле <code>scannerScreenshot</code>.</p>
+          <div class="train" data-shot-slot aria-hidden="true">
+            <div class="train__col"><b>Седан</b><span data-car="sedan" data-paint="blue"></span><span data-car="sedan" data-paint="red"></span><span data-car="sedan" data-paint="pearl"></span><span data-car="sedan" data-paint="graphite"></span></div>
+            <div class="train__col"><b>Кроссовер</b><span data-car="suv" data-paint="red"></span><span data-car="suv" data-paint="graphite"></span><span data-car="suv" data-paint="blue"></span><span data-car="suv" data-paint="pearl"></span></div>
+            <div class="train__col"><b>Минивэн</b><span data-car="minivan" data-paint="pearl"></span><span data-car="minivan" data-paint="blue"></span><span data-car="minivan" data-paint="graphite"></span><span data-car="minivan" data-paint="red"></span></div>
+            <div class="train__arrow"></div>
+            <div class="train__model">Модель</div>
           </div>
-          <figcaption class="muted small">Скриншот обучения модели в Teachable Machine.</figcaption>
+          <figcaption class="muted small" data-shot-cap>Схема обучения: по папке фотографий на каждый класс.</figcaption>
         </figure>
       </div>
     </section>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ИИ-ассистент Таза — Köbik</title>
-  <meta name="claude:search" content="Страница ИИ-ассистента Таза на Botpress для автомойки Köbik: отвечает на русском и казахском об услугах, ценах, времени работы и записи, а если не знает ответа, честно говорит об этом.">
+  <meta name="claude:search" content="Страница ИИ-ассистента Таза автомойки Köbik: тёмный чат с готовыми вопросами, который отвечает на русском и казахском об услугах, ценах, времени работы, адресе и записи, а если не знает ответа, честно говорит об этом. Под ответом — кнопка записи на названную услугу.">
   <meta name="description" content="Таза отвечает на вопросы об услугах, ценах и записи на русском и казахском языках.">
   <meta name="theme-color" content="#f2f8fa">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -54,36 +54,30 @@
         <div class="chat" id="chat">
           <div class="chat__bar">
             <span class="ava" aria-hidden="true">Т</span>
-            <div><b>Таза</b><small>Отвечает по-русски и қазақша</small></div>
+            <div><b>Таза</b><small data-engine>Отвечает по базе Köbik</small></div>
+            <button class="chat__clear" type="button" data-clear hidden>Очистить</button>
           </div>
-          <div class="chat__body" data-chat>
-            <div class="chat__demo">
-              <p class="bubble bubble--me">Будет завтра дождь? Мыть сегодня или подождать?</p>
-              <p class="bubble bubble--bot">Прогноз погоды я не знаю&nbsp;— отвечаю только о мойке Köbik. Могу подсказать: после дождя хватит Экспресса за <b data-price="express">2 500&nbsp;₸</b>, а воск в Стандарте поможет грязи меньше липнуть.</p>
-              <p class="bubble bubble--me">Сенбіде жазылуға бола ма?</p>
-              <p class="bubble bubble--bot">Иә, біз күн сайын 08:00–23:00 жұмыс істейміз. Сайттағы «Жазылу» бетінде күн мен уақытты таңдаңыз.</p>
-            </div>
-            <div class="slot chat__slot" data-chat-slot>
-              <h3>Чат подключается через Botpress</h3>
-              <p>Выше&nbsp;— пример разговора. Чтобы здесь появился живой чат, владелец сайта вставляет ссылку Botpress в файл <code>assets/js/config.js</code>, поле <code>botpressUrl</code>.</p>
-            </div>
+          <div class="chat__frame" data-chat-frame hidden></div>
+          <div class="chat__log" data-log role="log" aria-live="polite" aria-label="Переписка с Тазой" tabindex="0">
+            <div class="msg msg--bot"><p class="bubble bubble--bot">Здравствуйте! Я Таза. Подскажу цену, время работы, адрес и как записаться. Сұрағыңызды қазақша да жаза аласыз.</p></div>
           </div>
+          <div class="chips" data-chips aria-label="Готовые вопросы">
+            <button type="button" class="chip" data-ask>Сколько стоит Комплекс для минивэна?</button>
+            <button type="button" class="chip" data-ask>Химчистка қанша тұрады?</button>
+            <button type="button" class="chip" data-ask>Можно оплатить картой?</button>
+            <button type="button" class="chip" data-ask>Сіздер қайда орналасқансыздар?</button>
+            <button type="button" class="chip" data-ask>Чем Стандарт отличается от Экспресса?</button>
+            <button type="button" class="chip" data-ask>Будет завтра дождь?</button>
+          </div>
+          <form class="chat__form" data-chat-form>
+            <label class="sr-only" for="q">Ваш вопрос</label>
+            <input id="q" name="q" type="text" autocomplete="off" maxlength="300" placeholder="Например: сколько стоит мойка днища?" enterkeyhint="send">
+            <button class="chat__send" type="submit" aria-label="Отправить вопрос"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </form>
           <a class="btn btn--gold chat__open" data-chat-open href="#" hidden target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Открыть чат с Тазой в новом окне</a>
         </div>
 
-        <aside class="side" aria-label="Подсказки">
-          <div class="side__box">
-            <h2>Что можно спросить</h2>
-            <p class="muted small">Нажмите на вопрос&nbsp;— он скопируется, останется вставить его в чат.</p>
-            <div class="asks">
-              <button type="button" class="ask" data-ask>Сколько стоит Комплекс для минивэна?</button>
-              <button type="button" class="ask" data-ask>Химчистка қанша тұрады?</button>
-              <button type="button" class="ask" data-ask>Можно оплатить картой на месте?</button>
-              <button type="button" class="ask" data-ask>Сіздер қайда орналасқансыздар?</button>
-              <button type="button" class="ask" data-ask>Чем Стандарт отличается от Экспресса?</button>
-            </div>
-            <p class="status" data-ask-status role="status" aria-live="polite"></p>
-          </div>
+        <aside class="side" aria-label="О Тазе">
           <div class="side__box">
             <h2>Что знает Таза</h2>
             <ul class="list-check">
@@ -92,6 +86,14 @@
               <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Отвечает на языке вопроса: русском или казахском.</span></li>
               <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Если не знает ответа, так и говорит и даёт телефон мойки.</span></li>
             </ul>
+          </div>
+          <div class="side__box">
+            <h2>Сразу к делу</h2>
+            <p class="muted">Подобрать мойку за три вопроса или сразу выбрать время.</p>
+            <div class="side__actions">
+              <a class="btn btn--ink btn--small" href="smart-choice.html">Подобрать мойку</a>
+              <a class="btn btn--line btn--small" href="booking.html">Записаться</a>
+            </div>
           </div>
         </aside>
       </div>

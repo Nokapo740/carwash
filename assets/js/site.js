@@ -8,6 +8,8 @@
 
   var K = window.Kobik = window.Kobik || {};
   K.cfg = function () { return window.KOBIK_CONFIG || {}; };
+  /* true inside the Claude preview: frames of other sites and the camera are blocked there */
+  K.inClaude = function () { return !!(window.claude && typeof window.claude.use === 'function'); };
   K.ready = function (fn) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn();
   };
@@ -72,14 +74,9 @@
   }
 
   function about() {
-    var c = K.cfg(), map = document.querySelector('[data-map]'), team = document.querySelector('[data-team]');
-    if (map && c.mapUrl) {
-      map.innerHTML = '';
-      var f = document.createElement('iframe');
-      f.src = c.mapUrl; f.title = 'Карта: ' + ((c.contacts || {}).address || 'Köbik');
-      f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      map.appendChild(f);
-    }
+    var c = K.cfg(), team = document.querySelector('[data-team]');
+    var g = document.querySelector('[data-map-link="google"]');
+    if (g && /^https:\/\//.test(c.mapUrl || '')) g.href = c.mapUrl;
     if (team && c.team && c.team.length) {
       team.textContent = 'Над проектом работали: ' + c.team.join(', ') + '.';
       team.hidden = false;

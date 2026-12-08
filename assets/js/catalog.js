@@ -27,9 +27,17 @@
     var cats = [].slice.call(document.querySelectorAll('.cat'));
     btns.forEach(function (b) {
       b.addEventListener('click', function () {
-        var f = b.getAttribute('data-filter');
+        var f = b.getAttribute('data-filter'), bar = b.parentNode;
+        var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 64;
+        var stuck = bar.getBoundingClientRect().top <= hh + 1;
         btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         cats.forEach(function (c) { c.hidden = f !== 'all' && c.getAttribute('data-cat') !== f; });
+        /* when the bar is stuck under the header, bring the list back to its start */
+        var list = cats.filter(function (c) { return !c.hidden; })[0];
+        if (stuck && list) {
+          var y = 0, el = list; while (el) { y += el.offsetTop; el = el.offsetParent; }
+          window.scrollTo({ top: Math.max(0, y - hh - bar.offsetHeight - 12), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        }
       });
     });
   }

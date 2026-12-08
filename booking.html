@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Запись на мойку — Köbik</title>
-  <meta name="claude:search" content="Онлайн-запись на автомойку Köbik через встроенную Google Форму: услуга, дата и время, число машин, контакты и способ оплаты. Рядом выбор услуги с ценой и порядок визита.">
+  <meta name="claude:search" content="Онлайн-запись на автомойку Köbik: форма с услугой, датой и временем, числом машин, именем, телефоном, почтой, комментарием и способом оплаты, с проверкой телефона и почты и подтверждением с номером заявки. Справа — итог с ценой и список своих заявок.">
   <meta name="description" content="Запишитесь на мойку онлайн: выберите услугу, дату и время. Оплата картой или наличными на месте.">
   <meta name="theme-color" content="#f2f8fa">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -45,7 +45,7 @@
     <section class="page-head">
       <div class="wrap">
         <h1>Запись на мойку</h1>
-        <p class="lead">Выберите услугу, дату и время&nbsp;— мы подтвердим запись по телефону или почте. Оплата после мойки: картой или наличными на месте.</p>
+        <p class="lead">Выберите услугу, день и время. Займёт около минуты, оплата после мойки&nbsp;— картой или наличными на месте.</p>
       </div>
     </section>
 
@@ -53,51 +53,125 @@
       <div class="wrap book">
         <div id="form" class="book__form">
           <div class="embed" data-form hidden></div>
-          <div class="slot" data-form-slot>
-            <h3>Форма записи ещё не подключена</h3>
-            <p>Владелец сайта: вставьте ссылку на Google Форму в <code>assets/js/config.js</code>, поле <code>bookingFormUrl</code>. Как собрать форму&nbsp;— в файле <code>docs/google-form.md</code>.</p>
-            <p>А пока записаться можно по телефону <a data-contact="phone" href="tel:+77000000000">+7 700 000 00 00</a>.</p>
+
+          <form class="bform" data-bform novalidate aria-labelledby="bform-h">
+            <h2 id="bform-h" class="sr-only">Форма записи</h2>
+            <div class="field">
+              <label for="f-svc">Услуга</label>
+              <select id="f-svc" name="service" data-svc required></select>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="f-date">Дата</label>
+                <input id="f-date" name="date" type="date" required aria-describedby="e-date f-date-day">
+                <p class="hint" id="f-date-day" data-day></p>
+                <p class="err" id="e-date" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-time">Время</label>
+                <select id="f-time" name="time" required aria-describedby="e-time"></select>
+                <p class="err" id="e-time" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="label" id="l-cars">Сколько машин</span>
+              <div class="stepper" role="group" aria-labelledby="l-cars">
+                <button type="button" data-step="-1" aria-label="Меньше машин">−</button>
+                <input id="f-cars" name="cars" type="number" inputmode="numeric" min="1" max="5" value="1" aria-labelledby="l-cars">
+                <button type="button" data-step="1" aria-label="Больше машин">+</button>
+              </div>
+              <p class="hint">От 1 до 5&nbsp;машин за одну запись</p>
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <label for="f-name">Имя</label>
+                <input id="f-name" name="name" type="text" autocomplete="given-name" required aria-describedby="e-name">
+                <p class="err" id="e-name" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Телефон</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7XX XXX XX XX" required aria-describedby="e-phone">
+                <p class="err" id="e-phone" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.kz" required aria-describedby="e-email">
+              <p class="err" id="e-email" hidden></p>
+            </div>
+
+            <div class="field">
+              <label for="f-comment">Комментарий <span class="opt-tag">необязательно</span></label>
+              <textarea id="f-comment" name="comment" rows="3" placeholder="Например, добавить мойку днища или приеду на 10&nbsp;минут позже"></textarea>
+            </div>
+
+            <fieldset class="field pay">
+              <legend class="label">Оплата на месте</legend>
+              <label class="paybtn"><input type="radio" name="pay" value="card" checked><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Картой</span></label>
+              <label class="paybtn"><input type="radio" name="pay" value="cash"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 10v4M17.5 10v4"/></svg>Наличными</span></label>
+            </fieldset>
+
+            <p class="bform__total" aria-hidden="true"><span data-sum-line>Экспресс-мойка, 1&nbsp;машина</span><b class="price" data-sum-total2>2 500&nbsp;₸</b></p>
+            <p class="err err--sum" data-err-sum role="alert" hidden></p>
+            <button class="btn btn--gold btn--wide" type="submit">Записаться</button>
+            <p class="small muted" data-demo-note>Учебный проект: заявка не уходит в настоящую мойку, она сохраняется только в этом браузере.</p>
+          </form>
+
+          <div class="done" data-done tabindex="-1" hidden>
+            <span class="done__mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <h2>Заявка принята</h2>
+            <p class="lead" data-done-text></p>
+            <dl class="done__list" data-done-list></dl>
+            <p class="small muted">Учебный проект: никто не перезвонит, заявка хранится только в этом браузере. Отменить её можно в блоке «Ваши заявки».</p>
+            <div class="done__actions">
+              <button class="btn btn--ink" type="button" data-again>Записать ещё машину</button>
+              <a class="btn btn--line" href="services.html">Каталог услуг</a>
+            </div>
           </div>
         </div>
 
-        <aside class="side" aria-label="Выбор услуги и порядок визита">
-          <div class="pick">
-            <label for="svc">Услуга</label>
-            <select id="svc" data-svc></select>
+        <aside class="side" aria-label="Ваша запись">
+          <div class="pick" data-sum>
+            <h2 class="pick__h">Ваша запись</h2>
+            <p class="pick__svc" data-sum-svc>Экспресс-мойка</p>
+            <dl class="pick__rows">
+              <div><dt>Когда</dt><dd data-sum-when>Выберите день</dd></div>
+              <div><dt>Машин</dt><dd data-sum-cars>1 × 2 500&nbsp;₸</dd></div>
+              <div><dt>Займёт</dt><dd data-sum-dur>7&nbsp;мин</dd></div>
+            </dl>
+            <p class="pick__total"><span>Итого</span><b class="price" data-sum-total>2 500&nbsp;₸</b></p>
+            <p class="small" data-sum-note>Цена одна для седана, кроссовера и минивэна.</p>
+          </div>
+
+          <div class="pick" data-pick hidden>
+            <label for="svc-g">Услуга</label>
+            <select id="svc-g" data-svc-g></select>
             <p class="price" data-svc-price>2 500&nbsp;₸</p>
             <p data-svc-note>Экспресс-мойка, 7&nbsp;минут. Цена одна для любого кузова.</p>
             <p class="small" data-svc-prefill hidden>Эта услуга уже выбрана в форме слева.</p>
             <p class="small" data-svc-manual>Выберите эту услугу в первом вопросе формы.</p>
           </div>
+
+          <div class="side__box" data-mine hidden>
+            <h2>Ваши заявки</h2>
+            <ul class="mine" data-mine-list></ul>
+          </div>
+          <p class="sr-only" role="status" data-mine-status></p>
+
           <div class="side__box">
             <h2>Как проходит визит</h2>
             <ol>
-              <li>Отправьте форму&nbsp;— на экране появится подтверждение, а мы перезвоним или напишем.</li>
+              <li>Отправьте заявку&nbsp;— сразу появится подтверждение с номером.</li>
               <li>Приезжайте к выбранному времени: въезд с проспекта Аль-Фараби.</li>
               <li>Мойка, затем оплата картой или наличными на кассе.</li>
             </ol>
-            <p class="muted small">Опаздываете или передумали? Позвоните, и мы перенесём запись.</p>
+            <p class="muted small">Опаздываете или передумали? Позвоните: <a data-contact="phone" href="tel:+77000000000">+7 700 000 00 00</a>.</p>
           </div>
         </aside>
-      </div>
-    </section>
-
-    <section class="band band--white" aria-labelledby="fields-h">
-      <div class="wrap split">
-        <div class="head">
-          <h2 id="fields-h">Что спросит форма</h2>
-          <p class="lead">Восемь коротких вопросов, около минуты. Телефон и почта проверяются, чтобы мы точно смогли подтвердить запись.</p>
-        </div>
-        <dl class="fields">
-          <div><dt>Услуга</dt><dd>Список из девяти услуг с ценами, как в каталоге</dd></div>
-          <div><dt>Дата и время</dt><dd>Ежедневно с 08:00 до 23:00</dd></div>
-          <div><dt>Количество машин</dt><dd>От 1 до 5</dd></div>
-          <div><dt>Имя</dt><dd>Как к вам обращаться</dd></div>
-          <div><dt>Телефон</dt><dd>В формате +7 7XX XXX XX XX</dd></div>
-          <div><dt>Email</dt><dd>Для подтверждения записи</dd></div>
-          <div><dt>Комментарий</dt><dd>Например, добавить мойку днища</dd></div>
-          <div><dt>Оплата</dt><dd><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg> Картой на месте или <svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 10v4M17.5 10v4"/></svg> наличными на месте</dd></div>
-        </dl>
       </div>
     </section>
   </main>
