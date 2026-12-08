@@ -101,7 +101,7 @@
     g.push('<rect x="' + ENTRY + '" y="-40" width="' + (EXIT - ENTRY) + '" height="6" fill="#00afca" opacity=".55" filter="url(#glow)"/>');
     g.push('<rect x="' + ENTRY + '" y="-39" width="' + (EXIT - ENTRY) + '" height="3" fill="#7fe3f2"/>');
     /* ceiling slab */
-    g.push('<rect x="' + (ENTRY - 140) + '" y="' + Y0 + '" width="' + (EXIT - ENTRY + 280) + '" height="' + (Y0 * -1 - 262) + '" fill="#072029"/>');
+    g.push('<rect x="' + (ENTRY - 140) + '" y="' + Y0 + '" width="' + (EXIT - ENTRY + 280) + '" height="' + (-162 - Y0) + '" fill="#072029"/>');
     g.push('<rect x="' + ENTRY + '" y="-168" width="' + (EXIT - ENTRY) + '" height="8" fill="#00afca" opacity=".7" filter="url(#glow)"/>');
     g.push('<rect x="' + ENTRY + '" y="-166" width="' + (EXIT - ENTRY) + '" height="4" fill="#bdf2fa"/>');
     /* station gantries (far side) */
@@ -374,7 +374,7 @@
 
     var SA = mobile ? STAGE_AT_M : STAGE_AT;
     var i = 0; for (var k = 0; k < SA.length; k++) if (p >= SA[k] - 0.002) i = k;
-    if (p > 0.03 && p < 0.085) i = -1; /* driving in under the sign: let the picture speak */
+    if (p > 0.012 && p < 0.085) i = -1; /* driving in under the sign: let the picture speak */
     setStage(i);
     if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
     var probe = camX + (mobile ? 0.5 : 0.25) * vwU;
