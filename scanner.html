@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ИИ-сканер кузова — Köbik</title>
+  <meta name="claude:search" content="ИИ-сканер Köbik на Teachable Machine определяет по фото тип кузова — седан, кроссовер или минивэн — и даёт совет по мойке для каждого результата.">
+  <meta name="description" content="Загрузите фото машины, и модель Teachable Machine определит тип кузова: седан, кроссовер или минивэн.">
+  <meta name="theme-color" content="#f2f8fa">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+</head>
+<body class="page-scanner">
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Köbik, на главную"><svg viewBox="0 0 42 34" aria-hidden="true" focusable="false"><circle cx="14" cy="19.5" r="12.5" fill="#00afca"/><path d="M7.6 16.2a7 7 0 0 1 6.4-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33.5" cy="27.5" r="4.5" fill="#ffc20e"/></svg><span>köbik</span></a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Каталог</a>
+        <a href="smart-choice.html">Подбор мойки</a>
+        <a href="assistant.html">ИИ-ассистент</a>
+        <a href="scanner.html" aria-current="page">ИИ-сканер</a>
+        <a href="about.html">О нас и контакты</a>
+      </nav>
+      <a class="btn btn--gold btn--small" href="booking.html">Записаться</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Открыть меню"><svg class="i i--open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i i--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <nav class="sheet" id="sheet" aria-label="Меню">
+    <a href="index.html">Главная</a>
+    <a href="services.html">Каталог</a>
+    <a href="smart-choice.html">Подбор мойки</a>
+    <a href="assistant.html">ИИ-ассистент</a>
+    <a href="scanner.html" aria-current="page">ИИ-сканер</a>
+    <a href="about.html">О нас и контакты</a>
+    <a class="btn btn--gold" href="booking.html">Записаться на мойку</a>
+  </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1><span class="nw">ИИ-сканер</span> кузова</h1>
+        <p class="lead">Загрузите фото машины сбоку или включите камеру&nbsp;— модель Teachable Machine определит тип кузова: седан, кроссовер или минивэн. Фото обрабатывается в вашем браузере и никуда не отправляется.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0" aria-label="Сканер">
+      <div class="wrap scanner" data-scanner>
+        <div>
+          <div class="scanner__view" data-view>
+            <div class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg><p>Машина сбоку, целиком в кадре, при дневном свете</p></div>
+            <span class="scanner__line" aria-hidden="true"></span>
+          </div>
+          <div class="scanner__tools">
+            <label class="btn btn--gold file-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M4.5 15v4.5h15V15"/></svg>Загрузить фото<input type="file" accept="image/*" data-file class="sr-only"></label>
+            <button class="btn btn--line" type="button" data-cam><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Включить камеру</button>
+          </div>
+        </div>
+        <div class="scanner__out">
+          <h2>Результат</h2>
+          <p class="status" data-status role="status" aria-live="polite">Загрузите фото&nbsp;— здесь появится тип кузова и совет по мойке.</p>
+          <div class="bars" data-bars hidden></div>
+          <div class="scanner__advice" data-advice hidden></div>
+          <div class="slot" data-model-slot hidden>
+            <h3>Модель ещё не подключена</h3>
+            <p>Владелец сайта: обучите модель в Teachable Machine на трёх классах&nbsp;— седан, кроссовер, минивэн,&nbsp;— загрузите её (Export Model → Upload) и вставьте ссылку в <code>assets/js/config.js</code>, поле <code>scannerModelUrl</code>.</p>
+            <p>Пока можно посмотреть советы для каждого типа кузова ниже.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--white" id="advice" aria-labelledby="advice-h">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="advice-h">Что сканер советует для каждого кузова</h2>
+          <p class="lead">Модель различает три класса. Для каждого&nbsp;— своя рекомендация: что обычно нужно такой машине.</p>
+        </div>
+        <div class="classes">
+          <article class="klass" data-class="sedan">
+            <div class="klass__pic" data-car="sedan" data-paint="blue"></div>
+            <div class="klass__body">
+              <h3>Седан</h3>
+              <p class="muted">Седан целиком помещается под верхнюю щётку, поэтому для городской пыли хватает Экспресса. Раз в месяц берите Стандарт с горячим воском&nbsp;— лак дольше остаётся блестящим.</p>
+              <p><b>Экспресс-мойка</b>, <span class="price" data-price="express">2 500&nbsp;₸</span></p>
+              <a class="btn btn--ink" href="booking.html?service=express#form">Записаться на Экспресс</a>
+            </div>
+          </article>
+          <article class="klass" data-class="suv">
+            <div class="klass__pic" data-car="suv" data-paint="red"></div>
+            <div class="klass__body">
+              <h3>Кроссовер</h3>
+              <p class="muted">У кроссовера высокие арки и пороги&nbsp;— в них копятся глина и зимний реагент. После трассы или грунтовки добавьте мойку днища и арок, крышу и рейлинги щётки пройдут сами.</p>
+              <p><b>Мойка днища и арок</b>, <span class="price" data-price="underbody">3 000&nbsp;₸</span></p>
+              <a class="btn btn--ink" href="booking.html?service=underbody#form">Записаться на мойку днища</a>
+            </div>
+          </article>
+          <article class="klass" data-class="minivan">
+            <div class="klass__pic" data-car="minivan" data-paint="pearl"></div>
+            <div class="klass__body">
+              <h3>Минивэн</h3>
+              <p class="muted">Минивэн чаще возит семью: в салоне крошки, песок и следы детских кресел. Комплекс за 30&nbsp;минут вымоет кузов с воском и уберёт все три ряда сидений.</p>
+              <p><b>Комплекс</b>, <span class="price" data-price="complex">6 500&nbsp;₸</span></p>
+              <a class="btn btn--ink" href="booking.html?service=complex#form">Записаться на Комплекс</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="model-h">
+      <div class="wrap split">
+        <div class="head">
+          <h2 id="model-h">Как обучена модель</h2>
+          <p class="lead">Модель собрана в Google Teachable Machine: три класса фотографий машин сбоку&nbsp;— седаны, кроссоверы и минивэны.</p>
+          <ul class="list-check" data-model-facts>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Классы: седан, кроссовер, минивэн.</span></li>
+            <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Работает прямо в браузере, без сервера.</span></li>
+            <li data-accuracy hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Точность на проверочных фото: <b data-accuracy-value></b>.</span></li>
+          </ul>
+          <p data-model-link hidden><a class="btn btn--line" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 14v4a1.5 1.5 0 0 1-1.5 1.5H6A1.5 1.5 0 0 1 4.5 18V8A1.5 1.5 0 0 1 6 6.5h4"/></svg>Открыть модель в Teachable Machine</a></p>
+        </div>
+        <figure class="shot-wrap">
+          <div class="shot" data-shot hidden></div>
+          <div class="slot" data-shot-slot>
+            <h3>Здесь будет скриншот обучения</h3>
+            <p>Сохраните скриншот страницы Teachable Machine с классами и превью, положите файл в папку <code>assets/img/</code> и укажите путь в <code>config.js</code>, поле <code>scannerScreenshot</code>.</p>
+          </div>
+          <figcaption class="muted small">Скриншот обучения модели в Teachable Machine.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="logo" href="index.html" aria-label="Köbik, на главную"><svg viewBox="0 0 42 34" aria-hidden="true" focusable="false"><circle cx="14" cy="19.5" r="12.5" fill="#00afca"/><path d="M7.6 16.2a7 7 0 0 1 6.4-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33.5" cy="27.5" r="4.5" fill="#ffc20e"/></svg><span>köbik</span></a>
+          <p>Автомойка-тоннель в Алматы. Экспресс-мойка за 7 минут, одна цена для любого кузова.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="services.html">Каталог</a></li>
+            <li><a href="smart-choice.html">Подбор мойки</a></li>
+            <li><a href="assistant.html">ИИ-ассистент</a></li>
+            <li><a href="scanner.html">ИИ-сканер</a></li>
+            <li><a href="about.html">О нас и контакты</a></li>
+            <li><a href="booking.html">Запись на мойку</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Контакты</h2>
+          <ul>
+            <li><span data-contact="address">Алматы, проспект Аль-Фараби, Бостандыкский район</span></li>
+            <li><span data-contact="hours">Ежедневно 08:00–23:00</span></li>
+            <li><a data-contact="phone" href="tel:+77000000000">+7 700 000 00 00</a></li>
+            <li><a data-contact="email" href="mailto:hello@kobik.example">hello@kobik.example</a></li>
+            <li><a data-contact="instagram" href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot__note">
+        <strong>Учебный проект. Не реальный бизнес.</strong>
+        <span>Цены, адрес и телефон вымышлены.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/car.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/scanner.js" defer></script>
+</body>
+</html>

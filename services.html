@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Каталог услуг и цены — Köbik</title>
+  <meta name="claude:search" content="Каталог услуг автомойки Köbik с ценами в тенге: девять услуг в трёх разделах — мойка кузова, салон, защита и блеск. У каждой услуги описание, время, изображение и кнопка записи.">
+  <meta name="description" content="Мойка кузова, уборка и химчистка салона, озонирование, воск и полировка. Цены в тенге, одна цена для любого кузова.">
+  <meta name="theme-color" content="#f2f8fa">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+</head>
+<body class="page-services">
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Köbik, на главную"><svg viewBox="0 0 42 34" aria-hidden="true" focusable="false"><circle cx="14" cy="19.5" r="12.5" fill="#00afca"/><path d="M7.6 16.2a7 7 0 0 1 6.4-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33.5" cy="27.5" r="4.5" fill="#ffc20e"/></svg><span>köbik</span></a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="services.html" aria-current="page">Каталог</a>
+        <a href="smart-choice.html">Подбор мойки</a>
+        <a href="assistant.html">ИИ-ассистент</a>
+        <a href="scanner.html">ИИ-сканер</a>
+        <a href="about.html">О нас и контакты</a>
+      </nav>
+      <a class="btn btn--gold btn--small" href="booking.html">Записаться</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Открыть меню"><svg class="i i--open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i i--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <nav class="sheet" id="sheet" aria-label="Меню">
+    <a href="index.html">Главная</a>
+    <a href="services.html" aria-current="page">Каталог</a>
+    <a href="smart-choice.html">Подбор мойки</a>
+    <a href="assistant.html">ИИ-ассистент</a>
+    <a href="scanner.html">ИИ-сканер</a>
+    <a href="about.html">О нас и контакты</a>
+    <a class="btn btn--gold" href="booking.html">Записаться на мойку</a>
+  </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Каталог услуг</h1>
+        <p class="lead">Девять услуг в трёх разделах. Цена одна для седана, кроссовера и минивэна, оплата картой или наличными на месте.</p>
+      </div>
+    </section>
+
+    <section class="catalog" aria-label="Услуги">
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Показать раздел">
+          <button type="button" data-filter="all" aria-pressed="true">Все<small>9</small></button>
+          <button type="button" data-filter="wash" aria-pressed="false">Мойка кузова<small>4</small></button>
+          <button type="button" data-filter="interior" aria-pressed="false">Салон<small>3</small></button>
+          <button type="button" data-filter="protect" aria-pressed="false">Защита и блеск<small>2</small></button>
+        </div>
+
+        <section class="cat" data-cat="wash" aria-labelledby="cat-wash">
+          <h2 id="cat-wash">Мойка кузова</h2>
+          <ul class="items">
+            <li class="item" id="express">
+              <div class="item__pic" style="--bg:#dcf1f6" data-art="express"></div>
+              <div class="item__body">
+                <h3>Экспресс-мойка</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="express">7&nbsp;мин</span></span><span>Пена, щётки, вода, сушка</span></p>
+                <p>Машина проходит тоннель: активная пена, мягкие щётки, вода под давлением и сушка воздухом. Хватает, чтобы смыть городскую пыль по дороге на работу. Салон не трогаем.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="express">2&nbsp;500&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=express#form">Заказать<span class="sr-only"> «Экспресс-мойка»</span></a>
+              </div>
+            </li>
+            <li class="item" id="standard">
+              <div class="item__pic" style="--bg:#dcf1f6" data-art="standard"></div>
+              <div class="item__body">
+                <h3>Стандарт</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="standard">12&nbsp;мин</span></span><span>Пена, щётки, диски, вода, воск, сушка</span></p>
+                <p>Всё, что в Экспрессе, плюс отдельная мойка дисков и горячий воск. После воска вода скатывается каплями, а машина дольше остаётся чистой&nbsp;— до двух недель в сухую погоду.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="standard">4&nbsp;000&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=standard#form">Заказать<span class="sr-only"> «Стандарт»</span></a>
+              </div>
+            </li>
+            <li class="item" id="complex">
+              <div class="item__pic" style="--bg:#dcf1f6" data-art="complex"></div>
+              <div class="item__body">
+                <h3>Комплекс</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="complex">30&nbsp;мин</span></span><span>Стандарт, пылесос, коврики, стёкла</span></p>
+                <p>Мойка Стандарт и уборка салона на соседнем посту: пылесос, коврики, пластик и стёкла изнутри. Самый частый выбор перед выходными и дальней дорогой.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="complex">6&nbsp;500&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=complex#form">Заказать<span class="sr-only"> «Комплекс»</span></a>
+              </div>
+            </li>
+            <li class="item" id="underbody">
+              <div class="item__pic" style="--bg:#dcf1f6" data-art="underbody"></div>
+              <div class="item__body">
+                <h3>Мойка днища и арок</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="underbody">10&nbsp;мин</span></span><span>Форсунки снизу, арки, пороги</span></p>
+                <p>Поворотные форсунки снизу вымывают песок, глину и зимний реагент из арок, порогов и подвески. Особенно нужна после трассы и грунтовки, а зимой&nbsp;— раз в две-три недели.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="underbody">3&nbsp;000&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=underbody#form">Заказать<span class="sr-only"> «Мойка днища и арок»</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cat" data-cat="interior" aria-labelledby="cat-interior">
+          <h2 id="cat-interior">Салон</h2>
+          <ul class="items">
+            <li class="item" id="interior">
+              <div class="item__pic" style="--bg:#e7edf0" data-art="interior"></div>
+              <div class="item__body">
+                <h3>Уборка салона</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="interior">20&nbsp;мин</span></span><span>Пылесос, коврики, панель, стёкла</span></p>
+                <p>Пылесосим сиденья, пол и багажник, моем коврики, протираем панель, двери и стёкла изнутри. Можно заказать отдельно, без мойки кузова.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="interior">3&nbsp;500&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=interior#form">Заказать<span class="sr-only"> «Уборка салона»</span></a>
+              </div>
+            </li>
+            <li class="item" id="dryclean">
+              <div class="item__pic" style="--bg:#e7edf0" data-art="dryclean"></div>
+              <div class="item__body">
+                <h3>Химчистка салона</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="dryclean">4&nbsp;ч</span></span><span>Сиденья, потолок, ковролин, кожа</span></p>
+                <p>Сиденья, потолок, двери и ковролин чистим пеной и экстрактором, кожу&nbsp;— отдельным мягким средством. Уходят пятна от кофе, следы детских кресел и въевшийся запах. Машину лучше оставить на полдня.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="dryclean">32&nbsp;000&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=dryclean#form">Заказать<span class="sr-only"> «Химчистка салона»</span></a>
+              </div>
+            </li>
+            <li class="item" id="ozone">
+              <div class="item__pic" style="--bg:#e7edf0" data-art="ozone"></div>
+              <div class="item__body">
+                <h3>Озонирование салона</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="ozone">40&nbsp;мин</span></span><span>Озон, кондиционер, проветривание</span></p>
+                <p>Генератор озона в закрытом салоне убирает запах табака, животных и сырости и заодно обрабатывает кондиционер. После процедуры салон 10&nbsp;минут проветривается.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="ozone">7&nbsp;000&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=ozone#form">Заказать<span class="sr-only"> «Озонирование салона»</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="cat" data-cat="protect" aria-labelledby="cat-protect">
+          <h2 id="cat-protect">Защита и блеск</h2>
+          <ul class="items">
+            <li class="item" id="handwax">
+              <div class="item__pic" style="--bg:#f6efdc" data-art="handwax"></div>
+              <div class="item__body">
+                <h3>Твёрдый воск вручную</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="handwax">45&nbsp;мин</span></span><span>Мойка, воск, располировка</span></p>
+                <p>Мастер наносит твёрдый карнаубский воск на чистый кузов и располировывает его вручную. Глубокий блеск и защита от дождя и реагента до двух месяцев.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="handwax">9&nbsp;000&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=handwax#form">Заказать<span class="sr-only"> «Твёрдый воск вручную»</span></a>
+              </div>
+            </li>
+            <li class="item" id="polish">
+              <div class="item__pic" style="--bg:#f6efdc" data-art="polish"></div>
+              <div class="item__body">
+                <h3>Полировка кузова</h3>
+                <p class="item__meta"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg><span data-time="polish">6&nbsp;ч</span></span><span>Мойка, полировка, доводка, воск</span></p>
+                <p>Двухэтапная абразивная полировка убирает мелкие царапины, паутинку и потускневший лак, а сверху ложится защитный воск. Машина готова вечером того же дня.</p>
+              </div>
+              <div class="item__buy">
+                <span class="price" data-price="polish">45&nbsp;000&nbsp;₸</span>
+                <a class="btn btn--gold" href="booking.html?service=polish#form">Заказать<span class="sr-only"> «Полировка кузова»</span></a>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <div class="catalog__foot">
+          <p class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></svg><span>Цены одинаковы на всём сайте и в чате с ассистентом. Мойку днища, химчистку, озонирование, воск и полировку можно добавить к любой мойке&nbsp;— укажите это в комментарии к записи.</span></p>
+          <div class="catalog__help">
+            <h2>Не уверены, что выбрать?</h2>
+            <p class="muted">Три вопроса о машине&nbsp;— и подбор покажет подходящую услугу с ценой.</p>
+            <p class="catalog__actions"><a class="btn btn--ink" href="smart-choice.html">Подобрать мойку</a><a class="link-ai" href="assistant.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Спросить ИИ</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="logo" href="index.html" aria-label="Köbik, на главную"><svg viewBox="0 0 42 34" aria-hidden="true" focusable="false"><circle cx="14" cy="19.5" r="12.5" fill="#00afca"/><path d="M7.6 16.2a7 7 0 0 1 6.4-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33.5" cy="27.5" r="4.5" fill="#ffc20e"/></svg><span>köbik</span></a>
+          <p>Автомойка-тоннель в Алматы. Экспресс-мойка за 7 минут, одна цена для любого кузова.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="services.html">Каталог</a></li>
+            <li><a href="smart-choice.html">Подбор мойки</a></li>
+            <li><a href="assistant.html">ИИ-ассистент</a></li>
+            <li><a href="scanner.html">ИИ-сканер</a></li>
+            <li><a href="about.html">О нас и контакты</a></li>
+            <li><a href="booking.html">Запись на мойку</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Контакты</h2>
+          <ul>
+            <li><span data-contact="address">Алматы, проспект Аль-Фараби, Бостандыкский район</span></li>
+            <li><span data-contact="hours">Ежедневно 08:00–23:00</span></li>
+            <li><a data-contact="phone" href="tel:+77000000000">+7 700 000 00 00</a></li>
+            <li><a data-contact="email" href="mailto:hello@kobik.example">hello@kobik.example</a></li>
+            <li><a data-contact="instagram" href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot__note">
+        <strong>Учебный проект. Не реальный бизнес.</strong>
+        <span>Цены, адрес и телефон вымышлены.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/car.js" defer></script>
+  <script src="assets/js/art.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+</body>
+</html>

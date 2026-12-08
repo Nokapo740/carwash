@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ИИ-ассистент Таза — Köbik</title>
+  <meta name="claude:search" content="Страница ИИ-ассистента Таза на Botpress для автомойки Köbik: отвечает на русском и казахском об услугах, ценах, времени работы и записи, а если не знает ответа, честно говорит об этом.">
+  <meta name="description" content="Таза отвечает на вопросы об услугах, ценах и записи на русском и казахском языках.">
+  <meta name="theme-color" content="#f2f8fa">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/site.js"></script>
+</head>
+<body class="page-assistant">
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="Köbik, на главную"><svg viewBox="0 0 42 34" aria-hidden="true" focusable="false"><circle cx="14" cy="19.5" r="12.5" fill="#00afca"/><path d="M7.6 16.2a7 7 0 0 1 6.4-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33.5" cy="27.5" r="4.5" fill="#ffc20e"/></svg><span>köbik</span></a>
+      <nav class="nav" aria-label="Основное меню">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Каталог</a>
+        <a href="smart-choice.html">Подбор мойки</a>
+        <a href="assistant.html" aria-current="page">ИИ-ассистент</a>
+        <a href="scanner.html">ИИ-сканер</a>
+        <a href="about.html">О нас и контакты</a>
+      </nav>
+      <a class="btn btn--gold btn--small" href="booking.html">Записаться</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Открыть меню"><svg class="i i--open" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i i--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+  </header>
+  <nav class="sheet" id="sheet" aria-label="Меню">
+    <a href="index.html">Главная</a>
+    <a href="services.html">Каталог</a>
+    <a href="smart-choice.html">Подбор мойки</a>
+    <a href="assistant.html" aria-current="page">ИИ-ассистент</a>
+    <a href="scanner.html">ИИ-сканер</a>
+    <a href="about.html">О нас и контакты</a>
+    <a class="btn btn--gold" href="booking.html">Записаться на мойку</a>
+  </nav>
+  <main id="main">
+    <section class="page-head">
+      <div class="wrap">
+        <h1>Таза&nbsp;— <span class="nw">ИИ-ассистент</span> Köbik</h1>
+        <p class="lead">Спросите о ценах, времени работы, записи и уходе за машиной. Таза отвечает на русском и казахском, а если ответа нет в её базе знаний, честно говорит об этом.</p>
+      </div>
+    </section>
+
+    <section class="band" style="padding-top:0">
+      <div class="wrap chatwrap">
+        <div class="chat" id="chat">
+          <div class="chat__bar">
+            <span class="ava" aria-hidden="true">Т</span>
+            <div><b>Таза</b><small>Отвечает по-русски и қазақша</small></div>
+          </div>
+          <div class="chat__body" data-chat>
+            <div class="chat__demo">
+              <p class="bubble bubble--me">Будет завтра дождь? Мыть сегодня или подождать?</p>
+              <p class="bubble bubble--bot">Прогноз погоды я не знаю&nbsp;— отвечаю только о мойке Köbik. Могу подсказать: после дождя хватит Экспресса за <b data-price="express">2 500&nbsp;₸</b>, а воск в Стандарте поможет грязи меньше липнуть.</p>
+              <p class="bubble bubble--me">Сенбіде жазылуға бола ма?</p>
+              <p class="bubble bubble--bot">Иә, біз күн сайын 08:00–23:00 жұмыс істейміз. Сайттағы «Жазылу» бетінде күн мен уақытты таңдаңыз.</p>
+            </div>
+            <div class="slot chat__slot" data-chat-slot>
+              <h3>Чат подключается через Botpress</h3>
+              <p>Выше&nbsp;— пример разговора. Чтобы здесь появился живой чат, владелец сайта вставляет ссылку Botpress в файл <code>assets/js/config.js</code>, поле <code>botpressUrl</code>.</p>
+            </div>
+          </div>
+          <a class="btn btn--gold chat__open" data-chat-open href="#" hidden target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.4a8.5 8.5 0 1 1 15.6-4.6z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>Открыть чат с Тазой в новом окне</a>
+        </div>
+
+        <aside class="side" aria-label="Подсказки">
+          <div class="side__box">
+            <h2>Что можно спросить</h2>
+            <p class="muted small">Нажмите на вопрос&nbsp;— он скопируется, останется вставить его в чат.</p>
+            <div class="asks">
+              <button type="button" class="ask" data-ask>Сколько стоит Комплекс для минивэна?</button>
+              <button type="button" class="ask" data-ask>Химчистка қанша тұрады?</button>
+              <button type="button" class="ask" data-ask>Можно оплатить картой на месте?</button>
+              <button type="button" class="ask" data-ask>Сіздер қайда орналасқансыздар?</button>
+              <button type="button" class="ask" data-ask>Чем Стандарт отличается от Экспресса?</button>
+            </div>
+            <p class="status" data-ask-status role="status" aria-live="polite"></p>
+          </div>
+          <div class="side__box">
+            <h2>Что знает Таза</h2>
+            <ul class="list-check">
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Все девять услуг с ценами и временем&nbsp;— те же, что в каталоге.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Адрес, часы работы, способы оплаты и как записаться.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Отвечает на языке вопроса: русском или казахском.</span></li>
+              <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Если не знает ответа, так и говорит и даёт телефон мойки.</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot__grid">
+        <div class="foot__brand">
+          <a class="logo" href="index.html" aria-label="Köbik, на главную"><svg viewBox="0 0 42 34" aria-hidden="true" focusable="false"><circle cx="14" cy="19.5" r="12.5" fill="#00afca"/><path d="M7.6 16.2a7 7 0 0 1 6.4-4.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="31" cy="10.5" r="7.2" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="33.5" cy="27.5" r="4.5" fill="#ffc20e"/></svg><span>köbik</span></a>
+          <p>Автомойка-тоннель в Алматы. Экспресс-мойка за 7 минут, одна цена для любого кузова.</p>
+        </div>
+        <div>
+          <h2>Разделы</h2>
+          <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="services.html">Каталог</a></li>
+            <li><a href="smart-choice.html">Подбор мойки</a></li>
+            <li><a href="assistant.html">ИИ-ассистент</a></li>
+            <li><a href="scanner.html">ИИ-сканер</a></li>
+            <li><a href="about.html">О нас и контакты</a></li>
+            <li><a href="booking.html">Запись на мойку</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Контакты</h2>
+          <ul>
+            <li><span data-contact="address">Алматы, проспект Аль-Фараби, Бостандыкский район</span></li>
+            <li><span data-contact="hours">Ежедневно 08:00–23:00</span></li>
+            <li><a data-contact="phone" href="tel:+77000000000">+7 700 000 00 00</a></li>
+            <li><a data-contact="email" href="mailto:hello@kobik.example">hello@kobik.example</a></li>
+            <li><a data-contact="instagram" href="#">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot__note">
+        <strong>Учебный проект. Не реальный бизнес.</strong>
+        <span>Цены, адрес и телефон вымышлены.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/js/assistant.js" defer></script>
+</body>
+</html>
