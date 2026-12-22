@@ -24,15 +24,16 @@ window.KOBIK_CONFIG = {
      Then the chat bubble appears in the corner of every page. */
   botpressScripts: [],
 
-  /* AI scanner — Teachable Machine.
+  /* AI scanner — Teachable Machine model.
+     The trained model lies in assets/model/. To use your own one:
      Export Model → Tensorflow.js → Upload my model → copy the shareable link,
      e.g. https://teachablemachine.withgoogle.com/models/AbCdEfGh/ */
-  scannerModelUrl: '',
+  scannerModelUrl: 'assets/model/',
   /* Screenshot of the Teachable Machine training page with your classes and preview,
      put the file into assets/img/ and write its path here. */
   scannerScreenshot: '',
-  /* Accuracy you saw in Teachable Machine (Advanced → Under the hood), e.g. '94%'. */
-  scannerAccuracy: '',
+  /* Accuracy on new photos. Measured for assets/model/: change it together with the model. */
+  scannerAccuracy: '87% (122 из 140)',
 
   /* Contacts — shown in the footer and on the About page. */
   contacts: {
