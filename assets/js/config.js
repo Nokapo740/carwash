@@ -35,7 +35,8 @@ window.KOBIK_CONFIG = {
   /* Accuracy on new photos. Measured for assets/model/: change it together with the model. */
   scannerAccuracy: '87% (122 из 140)',
 
-  /* Contacts — shown in the footer and on the About page. */
+  /* Contacts — shown in the footer and on the About page.
+     If you change the address or hours, add the English text to en.js. */
   contacts: {
     phone: '+7 700 000 00 00',
     email: 'hello@kobik.example',

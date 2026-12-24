@@ -4,7 +4,7 @@
    (except inside the Claude preview, where frames of other sites are blocked). */
 (function () {
   'use strict';
-  var K = window.Kobik || {};
+  var K = window.Kobik || {}, T = K.t;
   var OPEN = 8 * 60, CLOSE = 23 * 60, STEP = 30, AHEAD = 60, KEY = 'kobik.bookings', ME = 'kobik.me';
   var DAYS = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
   var MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -19,13 +19,13 @@
   var hhmm = function (t) { return pad(Math.floor(t / 60)) + ':' + pad(t % 60); };
   var addDays = function (d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; };
   function minutes(s) { var h = /(\d+)\s*ч/.exec(s.time), m = /(\d+)\s*мин/.exec(s.time); return (h ? +h[1] * 60 : 0) + (m ? +m[1] : 0); }
-  function duration(n) { var h = Math.floor(n / 60), m = n % 60; return (h ? h + ' ч' : '') + (h && m ? ' ' : '') + (m ? m + ' мин' : ''); }
+  function duration(n) { var h = Math.floor(n / 60), m = n % 60; return (h ? T(h + ' ч') : '') + (h && m ? ' ' : '') + (m ? T(m + ' мин') : ''); }
   function dayName(d) {
     var today = new Date(), diff = Math.round((addDays(d, 0) - addDays(today, 0)) / 864e5);
-    var base = d.getDate() + ' ' + MONTHS[d.getMonth()];
-    if (diff === 0) return 'Сегодня, ' + base;
-    if (diff === 1) return 'Завтра, ' + base;
-    return base + ', ' + DAYS[d.getDay()];
+    var base = d.getDate() + ' ' + T(MONTHS[d.getMonth()]);
+    if (diff === 0) return T('Сегодня, {0}', base);
+    if (diff === 1) return T('Завтра, {0}', base);
+    return base + ', ' + T(DAYS[d.getDay()]);
   }
   function load(k, dflt) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? dflt : v; } catch (e) { return dflt; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
@@ -38,9 +38,9 @@
 
   function fillServices(sel) {
     K.CATS.forEach(function (cat) {
-      var g = document.createElement('optgroup'); g.label = cat.name;
+      var g = document.createElement('optgroup'); g.label = T(cat.name);
       K.SERVICES.filter(function (s) { return s.cat === cat.id; }).forEach(function (s) {
-        var o = document.createElement('option'); o.value = s.id; o.textContent = s.name + ' — ' + K.money(s.price); g.appendChild(o);
+        var o = document.createElement('option'); o.value = s.id; o.textContent = T(s.name) + ' — ' + K.money(s.price); g.appendChild(o);
       });
       sel.appendChild(g);
     });
@@ -64,10 +64,10 @@
     $('[data-pick]').hidden = false; box.hidden = false;
     fillServices(sel); sel.value = start;
     var frame = document.createElement('iframe');
-    frame.title = 'Форма записи на мойку'; frame.src = formSrc(start);
+    frame.title = T('Форма записи на мойку'); frame.src = formSrc(start);
     box.appendChild(frame);
     var open = document.createElement('p'); open.className = 'embed__open';
-    open.innerHTML = 'Форма не помещается? <a target="_blank" rel="noopener">Открыть её в новой вкладке</a>';
+    open.innerHTML = T('Форма не помещается?') + ' <a target="_blank" rel="noopener">' + T('Открыть её в новой вкладке') + '</a>';
     open.querySelector('a').href = plain(formSrc(start));
     box.appendChild(open);
     $('[data-svc-prefill]').hidden = !canPrefill;
@@ -75,7 +75,7 @@
     function update(reload) {
       var s = K.service(sel.value);
       $('[data-svc-price]').textContent = K.money(s.price);
-      $('[data-svc-note]').textContent = s.name + ', ' + s.time + '. Цена одна для любого кузова.';
+      $('[data-svc-note]').textContent = T('{0}, {1}. Цена одна для любого кузова.', T(s.name), T(s.time));
       if (history.replaceState) history.replaceState(null, '', '?service=' + s.id + location.hash);
       if (reload && canPrefill) { frame.src = formSrc(s.id); open.querySelector('a').href = plain(formSrc(s.id)); }
     }
@@ -96,8 +96,8 @@
     var c = K.cfg();
     if (c.bookingFormUrl) {
       var note = $('[data-demo-note]');
-      note.appendChild(document.createTextNode(' Официальная форма записи — '));
-      var a = document.createElement('a'); a.href = plain(formSrc(start)); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'в Google Формах';
+      note.appendChild(document.createTextNode(' ' + T('Официальная форма записи —') + ' '));
+      var a = document.createElement('a'); a.href = plain(formSrc(start)); a.target = '_blank'; a.rel = 'noopener'; a.textContent = T('в Google Формах');
       note.appendChild(a); note.appendChild(document.createTextNode('.'));
     }
 
@@ -123,7 +123,7 @@
       var keep = el.time.value, list = slots(el.date.value);
       el.time.innerHTML = '';
       if (!list.length) {
-        var o = document.createElement('option'); o.value = ''; o.textContent = 'Нет свободного времени'; el.time.appendChild(o);
+        var o = document.createElement('option'); o.value = ''; o.textContent = T('Нет свободного времени'); el.time.appendChild(o);
       }
       list.forEach(function (t) { var o = document.createElement('option'); o.value = hhmm(t); o.textContent = hhmm(t); el.time.appendChild(o); });
       if (keep && [].some.call(el.time.options, function (o) { return o.value === keep; })) el.time.value = keep;
@@ -134,7 +134,7 @@
         var d = parse(el.date.value);
         if (!d) return 'Выберите дату';
         if (el.date.value < el.date.min) return 'Эта дата уже прошла';
-        if (el.date.value > el.date.max) return 'Записаться можно не дальше чем на ' + AHEAD + ' дней вперёд';
+        if (el.date.value > el.date.max) return T('Записаться можно не дальше чем на {0} дней вперёд', AHEAD);
         return '';
       },
       time: function () {
@@ -159,9 +159,12 @@
       }
     };
     var labels = { date: 'Дата', time: 'Время', name: 'Имя', phone: 'Телефон', email: 'Email' };
+    function checkText(keys) {
+      return T(keys.length === 1 ? 'Проверьте поле: {0}.' : 'Проверьте поля: {0}.', keys.map(function (k) { return T(labels[k]); }).join(', '));
+    }
 
     function check(k) {
-      var msg = rules[k](), box = $('#e-' + k);
+      var msg = T(rules[k]()), box = $('#e-' + k);
       box.textContent = msg; box.hidden = !msg;
       el[k].setAttribute('aria-invalid', msg ? 'true' : 'false');
       el[k].closest('.field').classList.toggle('is-bad', !!msg);
@@ -169,20 +172,20 @@
       if (!sum.hidden) {
         var still = Object.keys(labels).filter(function (x) { return el[x].getAttribute('aria-invalid') === 'true'; });
         if (!still.length) sum.hidden = true;
-        else sum.textContent = 'Проверьте ' + (still.length === 1 ? 'поле' : 'поля') + ': ' + still.map(function (x) { return labels[x]; }).join(', ') + '.';
+        else sum.textContent = checkText(still);
       }
       return !msg;
     }
 
     function summary() {
       var s = svc(), n = cars(), d = parse(el.date.value), t = el.time.value;
-      $('[data-sum-svc]').textContent = s.name;
-      $('[data-sum-when]').textContent = d ? dayName(d) + (t ? ', ' + t : '') : 'Выберите день';
+      $('[data-sum-svc]').textContent = T(s.name);
+      $('[data-sum-when]').textContent = d ? dayName(d) + (t ? ', ' + t : '') : T('Выберите день');
       $('[data-sum-cars]').textContent = n + ' × ' + K.money(s.price);
       $('[data-sum-dur]').textContent = duration(minutes(s) * n);
       $('[data-sum-total]').textContent = K.money(s.price * n);
       $('[data-sum-total2]').textContent = K.money(s.price * n);
-      $('[data-sum-line]').textContent = s.name + ', ' + n + ' ' + (n === 1 ? 'машина' : 'машины');
+      $('[data-sum-line]').textContent = T(s.name) + ', ' + n + ' ' + T(n === 1 ? 'машина' : 'машины');
       $('[data-day]').textContent = d && !rules.date() ? dayName(d) : '';
       if (history.replaceState) history.replaceState(null, '', '?service=' + s.id + location.hash);
     }
@@ -212,7 +215,7 @@
       var bad = ['date', 'time', 'name', 'phone', 'email'].filter(function (k) { touched[k] = true; return !check(k); });
       var sum = $('[data-err-sum]');
       if (bad.length) {
-        sum.textContent = 'Проверьте ' + (bad.length === 1 ? 'поле' : 'поля') + ': ' + bad.map(function (k) { return labels[k]; }).join(', ') + '.';
+        sum.textContent = checkText(bad);
         sum.hidden = false;
         el[bad[0]].focus();
         return;
@@ -233,21 +236,21 @@
 
     function row(dl, k, v) {
       var w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
-      dt.textContent = k; dd.textContent = v; w.appendChild(dt); w.appendChild(dd); dl.appendChild(w);
+      dt.textContent = T(k); dd.textContent = v; w.appendChild(dt); w.appendChild(dd); dl.appendChild(w);
     }
     function showDone(b, stored) {
       var s = K.service(b.service), d = parse(b.date);
-      $('[data-done-text]').textContent = 'Ждём вас: ' + dayName(d).replace(/^С/, 'с').replace(/^З/, 'з') + ', в ' + b.time + '. Номер заявки ' + b.id + '.';
+      $('[data-done-text]').textContent = T('Ждём вас: {0}, в {1}. Номер заявки {2}.', dayName(d).replace(/^С/, 'с').replace(/^З/, 'з').replace(/^T/, 't'), b.time, b.id);
       var dl = $('[data-done-list]'); dl.innerHTML = '';
-      row(dl, 'Услуга', s.name);
+      row(dl, 'Услуга', T(s.name));
       row(dl, 'Машин', String(b.cars));
       row(dl, 'Итого', K.money(b.total));
-      row(dl, 'Оплата', b.pay === 'cash' ? 'Наличными на месте' : 'Картой на месте');
+      row(dl, 'Оплата', T(b.pay === 'cash' ? 'Наличными на месте' : 'Картой на месте'));
       row(dl, 'Имя', b.name);
       row(dl, 'Телефон', b.phone);
       row(dl, 'Email', b.email);
       if (b.comment) row(dl, 'Комментарий', b.comment);
-      if (!stored) row(dl, 'Сохранение', 'Браузер не дал сохранить заявку — запишите номер');
+      if (!stored) row(dl, 'Сохранение', T('Браузер не дал сохранить заявку — запишите номер'));
       f.hidden = true; done.hidden = false;
       done.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       done.focus({ preventScroll: true });
@@ -265,16 +268,16 @@
       box.hidden = !list.length; ul.innerHTML = '';
       list.forEach(function (b) {
         var li = document.createElement('li'), t = document.createElement('div'), x = document.createElement('button');
-        var name = document.createElement('b'); name.textContent = K.service(b.service).name;
+        var name = document.createElement('b'); name.textContent = T(K.service(b.service).name);
         var when = document.createElement('span'); when.textContent = dayName(parse(b.date)) + ', ' + b.time;
-        var num = document.createElement('small'); num.textContent = 'Заявка ' + b.id;
+        var num = document.createElement('small'); num.textContent = T('Заявка {0}', b.id);
         t.appendChild(name); t.appendChild(when); t.appendChild(num);
-        x.type = 'button'; x.className = 'mine__x'; x.textContent = 'Отменить';
-        x.setAttribute('aria-label', 'Отменить заявку ' + b.id);
+        x.type = 'button'; x.className = 'mine__x'; x.textContent = T('Отменить');
+        x.setAttribute('aria-label', T('Отменить заявку {0}', b.id));
         x.addEventListener('click', function () {
           save(KEY, load(KEY, []).filter(function (o) { return o.id !== b.id || o.created !== b.created; }));
           mine();
-          var st = $('[data-mine-status]'); if (st) st.textContent = 'Заявка ' + b.id + ' отменена.';
+          var st = $('[data-mine-status]'); if (st) st.textContent = T('Заявка {0} отменена.', b.id);
         });
         li.appendChild(t); li.appendChild(x); ul.appendChild(li);
       });

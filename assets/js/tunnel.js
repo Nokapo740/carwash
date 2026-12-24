@@ -105,11 +105,11 @@
     g.push('<rect x="' + ENTRY + '" y="-168" width="' + (EXIT - ENTRY) + '" height="8" fill="#00afca" opacity=".7" filter="url(#glow)"/>');
     g.push('<rect x="' + ENTRY + '" y="-166" width="' + (EXIT - ENTRY) + '" height="4" fill="#bdf2fa"/>');
     /* station gantries (far side) */
-    g.push(gantryBack(ST.foam, 'Пена', '#ffffff'));
-    g.push(gantryBack(ST.brush, 'Щётки', '#00afca'));
-    g.push(gantryBack(ST.rinse, 'Вода', '#00afca'));
-    g.push(gantryBack(ST.wax, 'Воск', '#ff6fa8'));
-    g.push(gantryBack(ST.dry, 'Сушка', '#ffc20e'));
+    g.push(gantryBack(ST.foam, K.t('Пена'), '#ffffff'));
+    g.push(gantryBack(ST.brush, K.t('Щётки'), '#00afca'));
+    g.push(gantryBack(ST.rinse, K.t('Вода'), '#00afca'));
+    g.push(gantryBack(ST.wax, K.t('Воск'), '#ff6fa8'));
+    g.push(gantryBack(ST.dry, K.t('Сушка'), '#ffc20e'));
     /* equipment heads */
     function bar(x, w, col) { return '<rect x="' + (x - w / 2) + '" y="-88" width="' + w + '" height="16" rx="5" fill="#2a4c58"/><rect x="' + (x - w / 2) + '" y="-76" width="' + w + '" height="5" fill="' + col + '" opacity=".8"/>'; }
     g.push(bar(ST.foam, 260, '#ffffff'));
@@ -131,7 +131,7 @@
     g.push('<rect x="-1560" y="-250" width="700" height="200" rx="18" fill="#0b2f3b" stroke="#164a5a" stroke-width="4"/>');
     g.push('<rect x="-1500" y="-50" width="12" height="12" fill="#164a5a"/><rect x="-932" y="-50" width="12" height="12" fill="#164a5a"/>');
     g.push('<text x="-1210" y="-122" text-anchor="middle" font-family="Unbounded Variable, Unbounded, sans-serif" font-weight="700" font-size="104" fill="#ffc20e" letter-spacing="-2">köbik</text>');
-    g.push('<text x="-1210" y="-74" text-anchor="middle" font-family="Onest Variable, Onest, sans-serif" font-weight="500" font-size="30" fill="#bfeaf2" letter-spacing="1">автомойка-тоннель</text>');
+    g.push('<text x="-1210" y="-74" text-anchor="middle" font-family="Onest Variable, Onest, sans-serif" font-weight="500" font-size="30" fill="#bfeaf2" letter-spacing="1">' + K.t('автомойка-тоннель') + '</text>');
     g.push('<rect x="' + (ENTRY - 140) + '" y="-162" width="140" height="172" fill="#0a2a35"/>');
     g.push('<rect x="' + (EXIT) + '" y="-162" width="140" height="172" fill="#0a2a35"/>');
     g.push('<g transform="translate(' + (EXIT + 70) + ' -50)"><circle r="40" fill="#082430" stroke="#00afca" stroke-width="4"/><path d="M-16 0l10 10 22-22" fill="none" stroke="#7fe3f2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>');

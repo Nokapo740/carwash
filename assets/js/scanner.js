@@ -5,7 +5,7 @@
    If the model is not set or did not load, the visitor picks the body type and gets the same advice. */
 (function () {
   'use strict';
-  var K = window.Kobik || {};
+  var K = window.Kobik || {}, T = K.t;
   var TF = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js';
   var TM = 'https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js';
   var NAMES = { sedan: 'Седан', suv: 'Кроссовер', minivan: 'Минивэн' };
@@ -39,11 +39,11 @@
       .then(function (m) { model = m; return m; });
   }
 
-  function status(t) { el.status.textContent = t; }
+  function status() { el.status.textContent = T.apply(null, arguments); }
   function busy(on) { el.root.classList.toggle('is-busy', on); }
   function setEngine(name) {
     engine = name;
-    el.engine.textContent = name === 'tm' ? 'Фото распознаёт наша модель прямо в браузере и никуда не отправляет.' : '';
+    el.engine.textContent = name === 'tm' ? T('Фото распознаёт наша модель прямо в браузере и никуда не отправляет.') : '';
     el.engine.hidden = name === 'none';
     el.tools.hidden = name === 'none';
     el.samples.hidden = name === 'none';
@@ -51,7 +51,7 @@
     el.cam.hidden = !(name === 'tm' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     if (name === 'none') {
       var hint = el.view.querySelector('.hint p');
-      if (hint) hint.textContent = 'Выберите тип кузова справа.';
+      if (hint) hint.textContent = T('Выберите тип кузова справа.');
       status('');
     }
   }
@@ -71,7 +71,7 @@
     [].forEach.call(document.querySelectorAll('[data-pick-kind]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-kind') === k ? 'true' : 'false'); });
     if (!k) { el.advice.hidden = true; return; }
     var card = document.querySelector('[data-class="' + k + '"] .klass__body');
-    el.advice.innerHTML = '<h3>Совет для класса «' + NAMES[k] + '»</h3>' + card.querySelector('p.muted').outerHTML +
+    el.advice.innerHTML = '<h3>' + T('Совет для класса «{0}»', T(NAMES[k])) + '</h3>' + card.querySelector('p.muted').outerHTML +
       card.querySelector('p:not(.muted)').outerHTML + card.querySelector('a').outerHTML;
     el.advice.hidden = false;
   }
@@ -79,12 +79,12 @@
   /* Teachable Machine result */
   function showTM(preds) {
     preds = preds.slice().sort(function (a, b) { return b.probability - a.probability; });
-    bars(preds.map(function (p) { var k = kind(p.className); return { label: NAMES[k] || p.className, p: p.probability }; }));
+    bars(preds.map(function (p) { var k = kind(p.className); return { label: T(NAMES[k] || p.className), p: p.probability }; }));
     var top = preds[0], k = kind(top.className), pct = Math.round(top.probability * 100);
-    if (!k) { status('Модель выбрала класс «' + top.className + '». Назовите классы седан, кроссовер и минивэн, чтобы сайт показал совет.'); advise(null); return; }
+    if (!k) { status('Модель выбрала класс «{0}». Назовите классы седан, кроссовер и минивэн, чтобы сайт показал совет.', top.className); advise(null); return; }
     if (k === 'none') { status('Машины на фото не видно. Снимите её сбоку и целиком.'); advise(null); return; }
-    if (pct < 60) status('Похоже на ' + IN[k] + ', но модель не уверена (' + pct + '%). Попробуйте фото сбоку, при хорошем свете.');
-    else status('Это ' + IN[k] + ' — уверенность ' + pct + '%.');
+    if (pct < 60) status('Похоже на {0}, но модель не уверена ({1}%). Попробуйте фото сбоку, при хорошем свете.', T(IN[k]), pct);
+    else status('Это {0} — уверенность {1}%.', T(IN[k]), pct);
     advise(k);
   }
 
@@ -117,7 +117,7 @@
     if (!/^image\//.test(file.type)) { status('Этот файл не похож на картинку. Выберите JPG или PNG.'); return; }
     stopCam();
     var img = new Image();
-    img.alt = 'Загруженное фото машины';
+    img.alt = T('Загруженное фото машины');
     img.onload = function () { classify(img); };
     img.onerror = function () { status('Не получилось открыть это фото. Выберите JPG или PNG.'); };
     img.src = URL.createObjectURL(file);
@@ -134,7 +134,7 @@
       stream = s; v.srcObject = s;
       return v.play();
     }).then(function () {
-      el.cam.lastChild.textContent = 'Выключить камеру';
+      el.cam.lastChild.textContent = T('Выключить камеру');
       el.view.innerHTML = ''; el.view.appendChild(v); el.view.appendChild(el.line);
       status('Наведите камеру на машину сбоку.');
       (function loop() {
@@ -151,7 +151,7 @@
     if (!stream) return;
     stream.getTracks().forEach(function (t) { t.stop(); });
     stream = null; busy(false);
-    el.cam.lastChild.textContent = 'Включить камеру';
+    el.cam.lastChild.textContent = T('Включить камеру');
   }
 
   function fail(e) {
@@ -168,14 +168,14 @@
     }
     if (c.scannerAccuracy) {
       var li = document.querySelector('[data-accuracy]');
-      li.hidden = false; li.querySelector('[data-accuracy-value]').textContent = c.scannerAccuracy;
+      li.hidden = false; li.querySelector('[data-accuracy-value]').textContent = T(c.scannerAccuracy);
     }
     if (c.scannerScreenshot) {
       var shot = document.querySelector('[data-shot]'), img = new Image();
-      img.alt = 'Обучение модели в Teachable Machine: три класса и превью'; img.loading = 'lazy'; img.src = c.scannerScreenshot;
+      img.alt = T('Обучение модели в Teachable Machine: три класса и превью'); img.loading = 'lazy'; img.src = c.scannerScreenshot;
       shot.appendChild(img); shot.hidden = false;
       document.querySelector('[data-shot-slot]').hidden = true;
-      document.querySelector('[data-shot-cap]').textContent = 'Скриншот обучения модели в Teachable Machine.';
+      document.querySelector('[data-shot-cap]').textContent = T('Скриншот обучения модели в Teachable Machine.');
     }
   }
 
@@ -208,7 +208,7 @@
         pic.className = 'scanner__pick';
         K.drawCar(pic, { type: k, paint: { sedan: 'blue', suv: 'red', minivan: 'pearl' }[k], reflection: true });
         el.view.innerHTML = ''; el.view.appendChild(pic); el.view.appendChild(el.line);
-        advise(k); status('Выбран тип кузова: ' + IN[k] + '.');
+        advise(k); status('Выбран тип кузова: {0}.', T(IN[k]));
       });
     });
 

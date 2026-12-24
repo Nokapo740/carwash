@@ -9,11 +9,11 @@
       if (!s) return;
       if (s.img) {
         var img = new Image();
-        img.src = s.img; img.alt = s.name + ': изображение услуги';
+        img.src = s.img; img.alt = K.t('{0}: изображение услуги', K.t(s.name));
         img.loading = 'lazy'; img.decoding = 'async'; img.width = 600; img.height = 400;
         box.appendChild(img);
         var mark = document.createElement('span');
-        mark.className = 'ai-mark'; mark.textContent = 'Изображение создано ИИ';
+        mark.className = 'ai-mark'; mark.textContent = K.t('Изображение создано ИИ');
         box.appendChild(mark);
         box.classList.add('has-img');
       } else if (K.drawArt) {

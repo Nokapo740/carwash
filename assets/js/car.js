@@ -305,11 +305,13 @@
     if (opts.state) this.setState(opts.state);
   }
 
+  function carName(T, P) { var t = K.t || String; return t(T.label) + ', ' + t(P.name).toLowerCase(); }
+
   Car.prototype.render = function () {
     var T = TYPES[this.type], u = this.uid, P = K.PAINTS[this.paint], g = T.grad;
     var y0 = g[0], y1 = g[5], span = y1 - y0;
     function st(y) { return f((y - y0) / span * 100) + '%'; }
-    this.el.setAttribute('aria-label', T.label + ', ' + P.name.toLowerCase());
+    this.el.setAttribute('aria-label', carName(T, P));
     this.el.style.setProperty('--p1', P.p1); this.el.style.setProperty('--p2', P.p2);
     this.el.style.setProperty('--p3', P.p3); this.el.style.setProperty('--p4', P.p4);
 
@@ -486,7 +488,7 @@
   Car.prototype.setPaint = function (paint) {
     if (!K.PAINTS[paint]) return; this.paint = paint; var P = K.PAINTS[paint];
     ['p1', 'p2', 'p3', 'p4'].forEach(function (k) { this.el.style.setProperty('--' + k, P[k]); }, this);
-    this.el.setAttribute('aria-label', TYPES[this.type].label + ', ' + P.name.toLowerCase());
+    this.el.setAttribute('aria-label', carName(TYPES[this.type], P));
   };
 
   /* Top contour of a body: y of the highest point every 10 units of x (0..1000). */

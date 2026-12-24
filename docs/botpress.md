@@ -13,8 +13,8 @@
 ```
 Ты — Таза, ассистент учебного сайта автомойки Köbik в Алматы.
 Отвечай только по базе знаний. Цены называй точно как в базе, в тенге.
-Отвечай на языке вопроса: на русском или на казахском.
-Если ответа нет в базе знаний, честно скажи: «Этого я не знаю» (по-казахски: «Мұны білмеймін»),
+Отвечай на языке вопроса: на русском, казахском или английском.
+Если ответа нет в базе знаний, честно скажи: «Этого я не знаю» (по-казахски: «Мұны білмеймін», по-английски: “I do not know that”),
 и предложи позвонить по телефону +7 700 000 00 00. Ничего не придумывай.
 Пиши коротко: 1–3 предложения. Для записи отправляй на страницу «Запись» на сайте.
 ```
@@ -49,7 +49,7 @@ Köbik (по-казахски «пена») — автомойка-тоннел�
 - Главная — при прокрутке машина проезжает тоннель: пена, щётки, вода, воск, сушка. Ниже сравнение моек Экспресс, Стандарт и Комплекс.
 - Каталог — девять услуг в трёх категориях (мойка кузова, салон, защита и блеск) с ценами и кнопкой «Записаться».
 - Подбор мойки — три вопроса: какая машина, что ей нужно и одно уточнение. В конце — мойка с ценой и кнопкой записи.
-- ИИ-ассистент — этот чат. Отвечает на русском и казахском.
+- ИИ-ассистент — этот чат. Отвечает на русском, казахском и английском.
 - ИИ-сканер — загрузите фото машины, и модель определит кузов: седан, кроссовер или минивэн, и подскажет, какую мойку выбрать.
 - Запись — форма: услуга, дата, время, количество машин, имя, телефон, почта, комментарий, способ оплаты.
 - О нас и контакты — адрес, схема проезда, часы работы, телефон и почта.
@@ -79,6 +79,22 @@ Köbik (по-казахски «пена») — автомойка-тоннел�
 Köbik — Алматыдағы туннельді көлік жуу орны. Мекенжайы: Әл-Фараби даңғылы, Бостандық ауданы. Күн сайын 08:00-ден 23:00-ге дейін жұмыс істейміз. Телефон: +7 700 000 00 00.
 Бағалар (кез келген шанақ үшін бірдей): Экспресс жуу — 2 500 ₸ (7 минут), Стандарт — 4 000 ₸ (12 минут, дискілер мен ыстық балауыз), Кешенді — 6 500 ₸ (30 минут, салонды тазалаумен), түбі мен доңғалақ қуыстарын жуу — 3 000 ₸, салонды тазалау — 3 500 ₸, салонды химиялық тазалау — 32 000 ₸, озондау — 7 000 ₸, қолмен қатты балауыз — 9 000 ₸, шанақты жылтырату — 45 000 ₸.
 Төлем: жуғаннан кейін картамен немесе қолма-қол ақшамен. Жазылу — сайттағы «Запись» бетінде.
+
+ENGLISH
+Köbik (“foam” in Kazakh) is a tunnel car wash in Almaty. Address: Al-Farabi Avenue, Bostandyk District, the entrance is on the avenue. Open every day from 08:00 to 23:00. Phone: +7 700 000 00 00. Email: hello@kobik.example. Student project, not a real business.
+Prices (the same for a sedan, crossover or minivan):
+- Express wash: 2 500 ₸, 7 minutes. Foam, brushes, pressure water, air drying.
+- Standard: 4 000 ₸, 12 minutes. Express plus a wheel wash and hot wax.
+- Full wash: 6 500 ₸, 30 minutes. Standard plus interior cleaning.
+- Underbody wash: 3 000 ₸, 10 minutes. Washes sand, clay and road salt off the underbody and wheel arches.
+- Interior cleaning: 3 500 ₸, 20 minutes. Vacuum, mats, dashboard, inside glass.
+- Interior deep clean: 32 000 ₸, about 4 hours. Seats, ceiling, doors, carpet, leather.
+- Ozone treatment: 7 000 ₸, 40 minutes. Removes the smell of tobacco, pets and damp.
+- Hand wax: 9 000 ₸, 45 minutes. Protection for up to two months.
+- Paint polishing: 45 000 ₸, about 6 hours. Removes swirl marks and fine scratches.
+Booking: on the site, on the booking page. You can come without a booking, but at weekends it is better to book. To cancel, press “Cancel” under “Your bookings” or call.
+Payment: after the wash, by card or cash.
+FAQ: the brushes do not scratch the paint, they are made of soft foam. Take off the roof rack and fold the antenna. Convertibles only with a closed hard roof. In winter take an underbody wash every two or three weeks. Hot wax in Standard lasts up to two weeks. There is a waiting area with coffee. We do not wash trucks and buses. From 1 to 5 cars in one booking. There are no discounts.
 ```
 
 ## 4. Проверка (в эмуляторе Botpress)
@@ -87,6 +103,7 @@ Köbik — Алматыдағы туннельді көлік жуу орны. �
 - «Химчистка қанша тұрады?» → ответ на казахском: 32 000 ₸.
 - «Можно оплатить картой?» → да, картой или наличными на месте.
 - «Будет завтра дождь?» → «Этого я не знаю…» и телефон.
+- “How much is a full wash for a minivan?” → ответ на английском: 6 500 ₸.
 - «Сколько стоит покраска бампера?» → честное «не знаю», такой услуги в базе нет.
 
 ## 5. Как вставить на сайт
@@ -106,4 +123,4 @@ botpressScripts: [
 
 ## Пока Botpress не подключён
 
-На странице «ИИ-ассистент» работает свой чат «Таза»: отвечает по той же базе знаний на русском и казахском и честно говорит «не знаю» на всё, чего в базе нет (погода, покраска, Kaspi). В превью на claude.ai ответы пишет ИИ Claude, строго по этой базе. Вопрос можно задать и с главной страницы — он откроется в чате.
+На странице «ИИ-ассистент» работает свой чат «Таза»: отвечает по той же базе знаний на русском, казахском и английском и честно говорит «не знаю» на всё, чего в базе нет (погода, покраска, Kaspi). В превью на claude.ai ответы пишет ИИ Claude, строго по этой базе. Вопрос можно задать и с главной страницы — он откроется в чате.

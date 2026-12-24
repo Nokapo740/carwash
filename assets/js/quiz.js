@@ -3,7 +3,7 @@
    Prices and times come from data.js, so the result always matches the catalog. */
 (function () {
   'use strict';
-  var K = window.Kobik || {};
+  var K = window.Kobik || {}, T = K.t;
   var BODY = { sedan: 'седан', suv: 'кроссовер', minivan: 'минивэн' };
 
   var Q = {
@@ -61,7 +61,7 @@
   /* result for a finished set of answers */
   function verdict(a) {
     var id, why, tip = '';
-    var big = a.body !== 'sedan';
+    var big = a.body !== 'sedan', body = T(a.body === 'suv' ? 'кроссовера' : 'минивэна');
     if (a.need === 'fast') {
       id = a.q3fast;
       why = {
@@ -69,12 +69,15 @@
         standard: 'К Экспрессу добавятся мойка дисков и горячий воск — вода будет скатываться каплями, а пыль меньше липнуть.',
         underbody: 'После трассы основная грязь сидит в арках и на порогах. Форсунки снизу вымоют песок и глину за 10 минут.'
       }[id];
-      if (id === 'underbody') tip = 'Кузов можно помыть в тот же визит: добавьте Экспресс (' + K.money(K.service('express').price) + ') в комментарии к записи.';
-      else if (big) tip = 'Цена для ' + (a.body === 'suv' ? 'кроссовера' : 'минивэна') + ' та же, что для седана.';
+      if (id === 'underbody') tip = T('Кузов можно помыть в тот же визит: добавьте Экспресс ({0}) в комментарии к записи.', K.money(K.service('express').price));
+      else if (big) tip = T('Цена для {0} та же, что для седана.', body);
     } else if (a.need === 'both') {
       id = 'complex';
       why = 'Мойка Стандарт с воском и уборка салона на соседнем посту: пылесос, коврики, пластик и стёкла изнутри. Всё за 30 минут.';
-      if (a.q3both === 'road') tip = (big ? 'У ' + (a.body === 'suv' ? 'кроссовера' : 'минивэна') + ' арки' : 'Арки') + ' после грунтовки забиты глиной: добавьте мойку днища за ' + K.money(K.service('underbody').price) + '.';
+      if (a.q3both === 'road') {
+        var dirt = K.money(K.service('underbody').price);
+        tip = big ? T('У {0} арки после грунтовки забиты глиной: добавьте мойку днища за {1}.', body, dirt) : T('Арки после грунтовки забиты глиной: добавьте мойку днища за {1}.', '', dirt);
+      }
     } else if (a.need === 'inside') {
       id = a.q3inside;
       why = {
@@ -92,7 +95,7 @@
       }[id];
       if (id === 'polish') tip = 'Машина будет готова вечером того же дня — запишитесь на утро.';
     }
-    return { s: K.service(id), why: why, tip: tip };
+    return { s: K.service(id), why: T(why), tip: T(tip) };
   }
 
   var box, answersBox, answersList, path = [], answers = {}, cur = 'body';
@@ -100,7 +103,7 @@
   function opt(name, o, checked) {
     var art = o.car ? '<span class="opt__car" data-car="' + o.car + '" data-paint="' + ({ sedan: 'blue', suv: 'red', minivan: 'pearl' })[o.car] + '"></span>' : '<span class="dot" aria-hidden="true"></span>';
     return '<label class="opt' + (o.car ? ' opt--car' : '') + '"><input type="radio" name="' + name + '" value="' + o.v + '"' + (checked ? ' checked' : '') + '>' +
-      art + '<b>' + o.b + '</b>' + (o.s ? '<small>' + o.s + '</small>' : '') + '</label>';
+      art + '<b>' + T(o.b) + '</b>' + (o.s ? '<small>' + T(o.s) + '</small>' : '') + '</label>';
   }
 
   function progress(step) {
@@ -114,11 +117,11 @@
     var q = Q[key], step = path.length;
     box.innerHTML = progress(step) +
       '<form class="quiz__form" novalidate><fieldset><legend tabindex="-1">' +
-      '<span class="quiz__count">Вопрос ' + (step + 1) + ' из 3</span>' + q.title + '</legend>' +
+      '<span class="quiz__count">' + T('Вопрос {0} из 3', step + 1) + '</span>' + T(q.title) + '</legend>' +
       q.opts.map(function (o) { return opt(key, o, answers[key] === o.v); }).join('') +
       '</fieldset><div class="quiz__nav">' +
-      (step ? '<button type="button" class="btn btn--line" data-back>' + icon('back') + 'Назад</button>' : '<span></span>') +
-      '<button type="submit" class="btn btn--ink" data-next' + (answers[key] ? '' : ' disabled') + '>' + (step === 2 ? 'Показать результат' : 'Дальше') + icon('arrow') + '</button></div></form>';
+      (step ? '<button type="button" class="btn btn--line" data-back>' + icon('back') + T('Назад') + '</button>' : '<span></span>') +
+      '<button type="submit" class="btn btn--ink" data-next' + (answers[key] ? '' : ' disabled') + '>' + T(step === 2 ? 'Показать результат' : 'Дальше') + icon('arrow') + '</button></div></form>';
     if (K.drawCar) [].forEach.call(box.querySelectorAll('[data-car]'), function (el) {
       K.drawCar(el, { type: el.getAttribute('data-car'), paint: el.getAttribute('data-paint'), split: ['gloss', 'gloss'] });
     });
@@ -145,12 +148,12 @@
     var art = s.art.seat ? '<div class="result__pic" data-seat="' + s.art.seat + '"></div>' :
       '<div class="result__pic" data-car="' + (answers.body || s.art.car) + '" data-paint="' + s.art.paint + '" data-split="' + s.art.split.join(' ') + '"></div>';
     box.innerHTML = progress(3) + '<div class="result" role="status" aria-live="polite">' + art +
-      '<h2 tabindex="-1">Вам подойдёт: ' + s.name + '</h2>' +
-      '<p class="result__price"><span class="price">' + K.money(s.price) + '</span><small>' + icon('clock') + s.time + '</small></p>' +
+      '<h2 tabindex="-1">' + T('Вам подойдёт: {0}', T(s.name)) + '</h2>' +
+      '<p class="result__price"><span class="price">' + K.money(s.price) + '</span><small>' + icon('clock') + T(s.time) + '</small></p>' +
       '<p>' + r.why + '</p>' + (r.tip ? '<p class="note">' + icon('info') + '<span>' + r.tip + '</span></p>' : '') +
-      '<div class="result__actions"><a class="btn btn--gold" href="' + K.bookingLink(s.id) + '">Записаться на «' + s.name + '»</a>' +
-      '<a class="btn btn--line" href="services.html#' + s.id + '">Подробнее в каталоге</a>' +
-      '<button type="button" class="btn btn--small link-redo" data-redo>' + icon('redo') + 'Пройти заново</button></div></div>';
+      '<div class="result__actions"><a class="btn btn--gold" href="' + K.bookingLink(s.id) + '">' + T('Записаться на «{0}»', T(s.name)) + '</a>' +
+      '<a class="btn btn--line" href="services.html#' + s.id + '">' + T('Подробнее в каталоге') + '</a>' +
+      '<button type="button" class="btn btn--small link-redo" data-redo>' + icon('redo') + T('Пройти заново') + '</button></div></div>';
     var pic = box.querySelector('.result__pic');
     if (s.art.seat) K.drawSeat(pic, s.art.seat);
     else K.drawCar(pic, { type: answers.body || s.art.car, paint: s.art.paint, split: s.art.split });
@@ -162,12 +165,12 @@
 
   function label(key, v) {
     var q = Q[key], o; for (var i = 0; i < q.opts.length; i++) if (q.opts[i].v === v) o = q.opts[i];
-    return o ? o.b : v;
+    return o ? T(o.b) : v;
   }
   function summary() {
     if (!answersBox) return;
     answersBox.hidden = !path.length;
-    answersList.innerHTML = path.map(function (k) { return '<li><span class="muted">' + Q[k].title + '</span> ' + label(k, answers[k]) + '</li>'; }).join('');
+    answersList.innerHTML = path.map(function (k) { return '<li><span class="muted">' + T(Q[k].title) + '</span> ' + label(k, answers[k]) + '</li>'; }).join('');
   }
 
   var ICONS = {
@@ -182,8 +185,8 @@
     var url = K.cfg().quizFormUrl, sec = document.querySelector('[data-quiz-form]');
     if (!url || !sec) return;
     sec.hidden = false;
-    sec.querySelector('.embed').innerHTML = '<iframe src="' + url.replace(/"/g, '') + '" title="Подбор мойки в Google Форме" loading="lazy"></iframe>' +
-      '<p class="embed__open"><a href="' + url.replace(/([?&])embedded=true&?/, '$1').replace(/[?&]$/, '').replace(/"/g, '') + '" target="_blank" rel="noopener">Открыть форму в новой вкладке</a></p>';
+    sec.querySelector('.embed').innerHTML = '<iframe src="' + url.replace(/"/g, '') + '" title="' + T('Подбор мойки в Google Форме') + '" loading="lazy"></iframe>' +
+      '<p class="embed__open"><a href="' + url.replace(/([?&])embedded=true&?/, '$1').replace(/[?&]$/, '').replace(/"/g, '') + '" target="_blank" rel="noopener">' + T('Открыть форму в новой вкладке') + '</a></p>';
   }
 
   K.ready(function () {
