@@ -414,11 +414,15 @@ body.page-booking .top .btn[aria-current='page'] { display: none; }
 .scanner__view > video { object-fit: cover; }
 .scanner__view .hint { color: var(--night-ink); padding: 24px; display: grid; gap: 10px; justify-items: center; }
 .scanner__view .hint svg { width: 48px; height: 48px; color: var(--sky); }
+.scanner__clear { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px 0 12px; border: 0; border-radius: 999px; background: var(--night); color: var(--night-ink); box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); font: 600 15px/1 var(--text); cursor: pointer; }
+.scanner__clear svg { width: 18px; height: 18px; }
 .scanner__line { position: absolute; left: 0; right: 0; height: 2px; background: var(--sky); box-shadow: 0 0 18px 4px rgba(0, 175, 202, .6); top: 0; animation: scan 2.2s var(--ease) infinite alternate; display: none; }
 .scanner.is-busy .scanner__line { display: block; }
 @keyframes scan { to { top: calc(100% - 2px); } }
 .scanner__tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .scanner__out { display: grid; gap: 14px; }
+/* on a phone the result comes right under the photo and its buttons, the ready photos go last */
+@media (max-width: 900px) { .scanner { gap: 16px; } .scanner__in { display: contents; } .scanner__tools { margin-top: 0; } .scanner .samples, .scanner__out .engine { order: 1; } }
 .scanner__out .bars { color: var(--ink); }
 .scanner__out .bars i { background: var(--mist); }
 .status { min-height: 24px; font-size: 15px; color: var(--ink-2); }

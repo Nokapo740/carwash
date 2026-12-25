@@ -53,10 +53,11 @@
 
     <section class="band" style="padding-top:0" aria-label="Сканер">
       <div class="wrap scanner" data-scanner>
-        <div>
+        <div class="scanner__in">
           <div class="scanner__view" data-view>
             <div class="hint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 8.5h3.2L8.5 6h7l1.8 2.5h3.2v11h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg><p>Машина сбоку, целиком в кадре, при дневном свете. Фото можно перетащить сюда.</p></div>
             <span class="scanner__line" aria-hidden="true"></span>
+            <button class="scanner__clear" type="button" data-clear hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>Убрать</button>
           </div>
           <div class="scanner__tools" data-tools>
             <label class="btn btn--gold file-btn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15.5V4.5M7.5 9 12 4.5 16.5 9M4.5 15v4.5h15V15"/></svg>Загрузить фото<input type="file" accept="image/*" data-file class="sr-only"></label>

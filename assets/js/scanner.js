@@ -11,7 +11,7 @@
   var NAMES = { sedan: 'Седан', suv: 'Кроссовер', minivan: 'Минивэн' };
   var IN = { sedan: 'седан', suv: 'кроссовер', minivan: 'минивэн' };
 
-  var url, model, stream, el = {}, engine = 'none', video = document.createElement('video');
+  var url, model, loading, stream, job = 0, el = {}, engine = 'none', video = document.createElement('video');
 
   function kind(name) {
     var n = String(name).toLowerCase();
@@ -30,13 +30,14 @@
     });
   }
   function getModel() {
-    if (model) return Promise.resolve(model);
+    if (loading) return loading;
     var base = url.replace(/[?#].*$/, '').replace(/\/?$/, '/');
-    status('Загружаем модель, 5 МБ. Это нужно только в первый раз…');
-    return (window.tf ? Promise.resolve() : load(TF))
+    loading = (window.tf ? Promise.resolve() : load(TF))
       .then(function () { return window.tmImage ? null : load(TM); })
       .then(function () { return window.tmImage.load(base + 'model.json', base + 'metadata.json'); })
       .then(function (m) { model = m; return m; });
+    loading.catch(function () { loading = null; }); /* the next photo tries again */
+    return loading;
   }
 
   function status() { el.status.textContent = T.apply(null, arguments); }
@@ -96,25 +97,48 @@
     return cv;
   }
   /* both views together are right more often than either one */
-  function predict(src) {
+  function both(src) {
     return Promise.all([model.predict(frame(src, 'max')), model.predict(frame(src, 'min'))]).then(function (r) {
       return r[0].map(function (p, i) { return { className: p.className, probability: (p.probability + r[1][i].probability) / 2 }; });
     });
   }
+  /* the graphics chip of a phone may fail or never answer: then count on the processor, a few seconds slower */
+  function predict(src) {
+    if (window.tf.getBackend() === 'cpu') return both(src);
+    return Promise.race([both(src), new Promise(function (_, no) { setTimeout(no, 15000, new Error('No answer from the model')); })]).catch(function () {
+      var first = window.tf.getBackend() !== 'cpu';
+      return Promise.resolve(window.tf.setBackend('cpu')).then(function () { if (first) loading = null; return getModel(); }).then(function () { return both(src); });
+    });
+  }
+
+  function show(node) {
+    el.view.innerHTML = '';
+    [node, el.line, el.clear].forEach(function (n) { el.view.appendChild(n); });
+    el.clear.hidden = node === el.hint || node === video;
+  }
+  /* back to the start; the answer about the previous photo is dropped (job) */
+  function reset() {
+    job++; busy(false); stopCam(); advise(null);
+    el.bars.hidden = true; el.manual.hidden = engine !== 'none';
+    show(el.hint);
+    status(engine === 'none' ? '' : 'Загрузите фото — здесь появится тип кузова и совет по мойке.');
+  }
 
   function classify(img) {
-    el.view.innerHTML = ''; el.view.appendChild(img); el.view.appendChild(el.line);
-    busy(true);
-    getModel().then(function () { status('Смотрим на фото…'); return predict(img); }).then(function (p) {
-      busy(false); showTM(p);
-      el.status.scrollIntoView({ block: 'center' });
-    }).catch(fail);
+    reset(); show(img); busy(true);
+    var mine = job;
+    status(model ? 'Смотрим на фото…' : 'Загружаем модель, 5 МБ. Это нужно только в первый раз…');
+    el.view.scrollIntoView({ block: 'start' });
+    getModel().then(function () {
+      if (mine !== job) return;
+      status('Смотрим на фото…');
+      return predict(img).then(function (p) { if (mine === job) { busy(false); showTM(p); } });
+    }).catch(function (e) { if (mine === job) fail(e); });
   }
 
   function fromFile(file) {
     if (!file || engine === 'none') return;
     if (!/^image\//.test(file.type)) { status('Этот файл не похож на картинку. Выберите JPG или PNG.'); return; }
-    stopCam();
     var img = new Image();
     img.alt = T('Загруженное фото машины');
     img.onload = function () { classify(img); };
@@ -128,15 +152,15 @@
     el.cam.lastChild.textContent = T(on ? 'Выключить камеру' : 'Включить камеру');
   }
   function startCam() {
-    if (stream) { stopCam(); el.view.innerHTML = ''; el.view.appendChild(el.hint); el.view.appendChild(el.line); status('Загрузите фото — здесь появится тип кузова и совет по мойке.'); return; }
-    el.cam.disabled = true;
+    if (stream) { reset(); return; }
+    reset(); el.cam.disabled = true;
+    getModel(); /* loads while the visitor aims */
     video.muted = true; video.setAttribute('playsinline', '');
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }).then(function (s) {
       stream = s; video.srcObject = s;
       return video.play();
     }).then(function () {
-      el.view.innerHTML = ''; el.view.appendChild(video); el.view.appendChild(el.line);
-      camera(true); el.bars.hidden = true; advise(null);
+      show(video); camera(true);
       status('Наведите камеру на машину сбоку и нажмите «Сделать фото».');
       el.view.scrollIntoView({ block: 'center' });
     }).catch(function (e) {
@@ -155,15 +179,15 @@
     var cv = document.createElement('canvas'), img = new Image();
     cv.width = cw; cv.height = ch;
     cv.getContext('2d').drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cv.width, cv.height);
-    stopCam(); el.cam.focus({ preventScroll: true });
+    el.cam.focus({ preventScroll: true });
     img.alt = T('Снимок с камеры');
     img.onload = function () { classify(img); };
     img.src = cv.toDataURL('image/jpeg', 0.92);
   }
 
   function fail(e) {
-    busy(false); setEngine('none');
-    status('Модель не загрузилась. Проверьте интернет и обновите страницу или выберите тип кузова сами.');
+    busy(false); el.manual.hidden = false;
+    status('Модель не загрузилась. Проверьте интернет и попробуйте ещё раз или выберите тип кузова сами.');
     if (window.console) console.warn(e);
   }
 
@@ -194,6 +218,7 @@
     el.hint = el.view.querySelector('.hint');
     el.cam = el.root.querySelector('[data-cam]');
     el.shoot = el.root.querySelector('[data-shoot]');
+    el.clear = el.root.querySelector('[data-clear]');
     var file = el.root.querySelector('[data-file]');
     el.upload = file.parentNode;
     url = (K.cfg().scannerModelUrl || '').trim();
@@ -202,12 +227,12 @@
     file.addEventListener('change', function () { fromFile(file.files[0]); file.value = ''; });
     el.cam.addEventListener('click', startCam);
     el.shoot.addEventListener('click', shoot);
+    el.clear.addEventListener('click', function () { reset(); el.cam.focus({ preventScroll: true }); });
     el.view.addEventListener('dragover', function (e) { e.preventDefault(); el.view.classList.add('is-drop'); });
     el.view.addEventListener('dragleave', function () { el.view.classList.remove('is-drop'); });
     el.view.addEventListener('drop', function (e) { e.preventDefault(); el.view.classList.remove('is-drop'); fromFile(e.dataTransfer.files[0]); });
     [].forEach.call(el.root.querySelectorAll('[data-sample]'), function (b) {
       b.addEventListener('click', function () {
-        stopCam();
         var img = new Image(); img.alt = b.querySelector('img').alt;
         img.onload = function () { classify(img); };
         img.src = b.getAttribute('data-sample');
@@ -218,7 +243,7 @@
         var k = b.getAttribute('data-pick-kind'), pic = document.createElement('div');
         pic.className = 'scanner__pick';
         K.drawCar(pic, { type: k, paint: { sedan: 'blue', suv: 'red', minivan: 'pearl' }[k], reflection: true });
-        el.view.innerHTML = ''; el.view.appendChild(pic); el.view.appendChild(el.line);
+        job++; busy(false); show(pic); el.bars.hidden = true;
         advise(k); status('Выбран тип кузова: {0}.', T(IN[k]));
       });
     });
