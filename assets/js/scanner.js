@@ -11,7 +11,7 @@
   var NAMES = { sedan: 'Седан', suv: 'Кроссовер', minivan: 'Минивэн' };
   var IN = { sedan: 'седан', suv: 'кроссовер', minivan: 'минивэн' };
 
-  var url, model, stream, el = {}, engine = 'none';
+  var url, model, stream, el = {}, engine = 'none', video = document.createElement('video');
 
   function kind(name) {
     var n = String(name).toLowerCase();
@@ -50,8 +50,7 @@
     el.manual.hidden = name !== 'none';
     el.cam.hidden = !(name === 'tm' && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
     if (name === 'none') {
-      var hint = el.view.querySelector('.hint p');
-      if (hint) hint.textContent = T('Выберите тип кузова справа.');
+      el.hint.querySelector('p').textContent = T('Выберите тип кузова справа.');
       status('');
     }
   }
@@ -90,7 +89,7 @@
 
   /* The model sees a 224 px square. fit 'max' keeps the whole photo with white margins, 'min' takes its centre. */
   function frame(src, fit) {
-    var w = src.videoWidth || src.naturalWidth, h = src.videoHeight || src.naturalHeight, k = 224 / Math[fit](w, h);
+    var w = src.naturalWidth, h = src.naturalHeight, k = 224 / Math[fit](w, h);
     var cv = document.createElement('canvas'); cv.width = cv.height = 224;
     var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, 224, 224); cx.imageSmoothingQuality = 'high';
     cx.drawImage(src, (224 - w * k) / 2, (224 - h * k) / 2, w * k, h * k);
@@ -123,35 +122,43 @@
     img.src = URL.createObjectURL(file);
   }
 
+  /* The camera only shows the picture; the model gets the photo taken with the button. */
+  function camera(on) {
+    el.shoot.hidden = !on; el.upload.hidden = on; el.samples.hidden = on;
+    el.cam.lastChild.textContent = T(on ? 'Выключить камеру' : 'Включить камеру');
+  }
   function startCam() {
-    if (stream) { stopCam(); return; }
-    busy(true);
-    var v = document.createElement('video');
-    v.muted = true; v.setAttribute('playsinline', '');
-    getModel().then(function () {
-      return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    }).then(function (s) {
-      stream = s; v.srcObject = s;
-      return v.play();
+    if (stream) { stopCam(); el.view.innerHTML = ''; el.view.appendChild(el.hint); el.view.appendChild(el.line); status('Загрузите фото — здесь появится тип кузова и совет по мойке.'); return; }
+    el.cam.disabled = true;
+    video.muted = true; video.setAttribute('playsinline', '');
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1280 } } }).then(function (s) {
+      stream = s; video.srcObject = s;
+      return video.play();
     }).then(function () {
-      el.cam.lastChild.textContent = T('Выключить камеру');
-      el.view.innerHTML = ''; el.view.appendChild(v); el.view.appendChild(el.line);
-      status('Наведите камеру на машину сбоку.');
-      (function loop() {
-        if (!stream) return;
-        predict(v).then(function (p) { if (stream) { showTM(p); setTimeout(loop, 300); } }).catch(function (e) { stopCam(); fail(e); });
-      })();
+      el.view.innerHTML = ''; el.view.appendChild(video); el.view.appendChild(el.line);
+      camera(true); el.bars.hidden = true; advise(null);
+      status('Наведите камеру на машину сбоку и нажмите «Сделать фото».');
+      el.view.scrollIntoView({ block: 'center' });
     }).catch(function (e) {
-      stopCam(); busy(false);
-      if (!model) { fail(e); return; }
+      stopCam();
       status(/Permission|NotAllowed/i.test(String(e && (e.name || e.message))) ? 'Нет доступа к камере. Разрешите его в настройках браузера или загрузите фото.' : 'Камера не включилась. Загрузите фото вместо неё.');
-    });
+    }).then(function () { el.cam.disabled = false; });
   }
   function stopCam() {
     if (!stream) return;
     stream.getTracks().forEach(function (t) { t.stop(); });
-    stream = null; busy(false);
-    el.cam.lastChild.textContent = T('Включить камеру');
+    stream = null; camera(false);
+  }
+  /* the photo is what the 4:3 window shows: the middle of the camera picture */
+  function shoot() {
+    var w = video.videoWidth, h = video.videoHeight, cw = Math.min(w, h * 4 / 3), ch = cw * 3 / 4;
+    var cv = document.createElement('canvas'), img = new Image();
+    cv.width = cw; cv.height = ch;
+    cv.getContext('2d').drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cv.width, cv.height);
+    stopCam(); el.cam.focus({ preventScroll: true });
+    img.alt = T('Снимок с камеры');
+    img.onload = function () { classify(img); };
+    img.src = cv.toDataURL('image/jpeg', 0.92);
   }
 
   function fail(e) {
@@ -184,13 +191,17 @@
     if (!el.root) return;
     ['view', 'tools', 'samples', 'manual', 'advice', 'bars', 'status', 'engine'].forEach(function (n) { el[n] = el.root.querySelector('[data-' + n + ']'); });
     el.line = el.root.querySelector('.scanner__line');
+    el.hint = el.view.querySelector('.hint');
     el.cam = el.root.querySelector('[data-cam]');
+    el.shoot = el.root.querySelector('[data-shoot]');
     var file = el.root.querySelector('[data-file]');
+    el.upload = file.parentNode;
     url = (K.cfg().scannerModelUrl || '').trim();
     modelInfo();
 
     file.addEventListener('change', function () { fromFile(file.files[0]); file.value = ''; });
     el.cam.addEventListener('click', startCam);
+    el.shoot.addEventListener('click', shoot);
     el.view.addEventListener('dragover', function (e) { e.preventDefault(); el.view.classList.add('is-drop'); });
     el.view.addEventListener('dragleave', function () { el.view.classList.remove('is-drop'); });
     el.view.addEventListener('drop', function (e) { e.preventDefault(); el.view.classList.remove('is-drop'); fromFile(e.dataTransfer.files[0]); });
