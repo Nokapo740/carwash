@@ -71,9 +71,10 @@
     [].forEach.call(document.querySelectorAll('[data-pick-kind]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-pick-kind') === k ? 'true' : 'false'); });
     if (!k) { el.advice.hidden = true; return; }
     var card = document.querySelector('[data-class="' + k + '"] .klass__body');
-    el.advice.innerHTML = '<h3>' + T('Совет для класса «{0}»', T(NAMES[k])) + '</h3>' + card.querySelector('p.muted').outerHTML +
-      card.querySelector('p:not(.muted)').outerHTML + card.querySelector('a').outerHTML;
+    el.advice.innerHTML = '<h3>' + T('Советуем: {0}', card.querySelector('b').textContent) + '</h3>' + card.querySelector('.price').outerHTML +
+      card.querySelector('a').outerHTML + card.querySelector('p.muted').outerHTML;
     el.advice.hidden = false;
+    el.advice.querySelector('.price').scrollIntoView({ block: 'nearest' }); /* the price is seen at once on a small screen too */
   }
 
   /* Teachable Machine result */

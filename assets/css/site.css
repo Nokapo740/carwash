@@ -592,6 +592,7 @@ svg.seat { width: 100%; height: auto; }
 @media (max-width: 560px) { .train { grid-template-columns: repeat(3, minmax(0, 1fr)); } .train__arrow { display: none; } .train__model { grid-column: 1 / -1; aspect-ratio: auto; border-radius: 999px; padding: 12px; } }
 .scanner__advice { display: grid; gap: 10px; justify-items: start; padding: 20px; border-radius: 16px; background: var(--white); box-shadow: var(--shadow); }
 .scanner__advice h3 { font-size: 19px; }
+.scanner__advice .price { font: 700 34px/1.1 var(--display); scroll-margin-bottom: 20px; }
 .klass__pic svg.car { width: 100%; }
 .shot-wrap { margin: 0; display: grid; gap: 10px; }
 .shot img { width: 100%; height: auto; }

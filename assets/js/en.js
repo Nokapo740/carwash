@@ -271,7 +271,7 @@ window.KOBIK_EN = {
   'Схема обучения: по папке фотографий на каждый класс.': 'How training works: one folder of photos for each class.',
   'Загружаем модель, 5 МБ. Это нужно только в первый раз…': 'Loading the model, 5 MB. This happens only the first time…',
   'Фото распознаёт наша модель прямо в браузере и никуда не отправляет.': 'Our model reads the photo right in your browser and does not send it anywhere.',
-  'Совет для класса «{0}»': 'Advice for “{0}”',
+  'Советуем: {0}': 'We suggest: {0}',
   'Модель выбрала класс «{0}». Назовите классы седан, кроссовер и минивэн, чтобы сайт показал совет.': 'The model chose the class “{0}”. Name the classes sedan, crossover and minivan so that the site can show advice.',
   'Машины на фото не видно. Снимите её сбоку и целиком.': 'There is no car in the photo. Take a side photo of the whole car.',
   'Похоже на {0}, но модель не уверена ({1}%). Попробуйте фото сбоку, при хорошем свете.': 'It looks like {0}, but the model is not sure ({1}%). Try a side photo in good light.',
